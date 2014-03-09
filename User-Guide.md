@@ -25,6 +25,7 @@ This library parses a string (as read from an xml file for example) into java ty
 * Any `Map<K, V>` of the supported types. Example `Map<String, Boolean>`, `Map<Integer, File>`
 
 # Quick Guide
+```java
     StringToTypeParser parser = StringToTypeParser.newBuilder().build();
     
     Integer i = parser.parse("1", Integer.class);
@@ -33,13 +34,11 @@ This library parses a string (as read from an xml file for example) into java ty
     float[] arrayOfFloat = parser.parse("1.3, .4, 3.56", float[].class);
     Map<String, File> mapOfFiles = parser.parse("f1=C:\\temp\\f1.txt,f2=C:\\temp\\f2.txt", new GenericType<Map<String, File>>(){});
 
-
-
-
+```
 
 
 ### API-DOCS
-java-doc will be uploaded anytime soon...
+java-doc will be uploaded soon...
 
 ### You got Questions/Feedback/Requests/contributions?
 Please create a "new issue" in the issue tracker [here at github](https://github.com/drapostolos/type-parser/issues), for any communication. 
@@ -48,3 +47,4 @@ Please create a "new issue" in the issue tracker [here at github](https://github
 type-parser will be deployed in maven central repository: https://oss.sonatype.org/. anytime soon...
 
 ## Usage Examples
+comming ...
