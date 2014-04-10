@@ -1,28 +1,34 @@
-## Type Parser Library
+# Type Parser Library
 
-This library parses a string (as read from an xml file for example) into java types. Currently the following types (and primitives) are supported:
+This library parses a simple string (as read from a properties file, System property etc.) into a java type. Currently the following types (and primitives) are supported:
 
-* `Long` (`long`)
-* `Boolean` (`boolean`)
-* `Character` (`char`)
-* `BigDecimal`
-* `Byte` (`byte`)
-* `Integer` (`int`)
-* `Short` (`short`)
-* `Float` (`float`)
-* `Double` (`double`)
-* `File`
-* `String`
-* `Class<?>`
-* Any class that contains a static factory method with the following signature `valueOf(String)`. For example any `Enum`class
+* `java.lang.Long` (`long`)
+* `java.lang.Boolean` (`boolean`)
+* `java.lang.Character` (`char`)
+* `java.lang.Byte` (`byte`)
+* `java.lang.Integer` (`int`)
+* `java.lang.Short` (`short`)
+* `java.lang.Float` (`float`)
+* `java.lang.Double` (`double`)
+* `java.math.BigDecimal`
+* `java.io.File`
+* `java.lang.String`
+* `java.lang.Class<T>`
+* `java.lang.Enum<E>` (Actually any Enum type)
+* Any class T that contains a static factory method with the following signature `T.valueOf(String)`. For example any `Enum` class.
+(more supported types will be added in next release: 0.2.0)
 
-(more supported types will be added with time...)
-
-**In addition to the above, this is also supported:**
-* Any arrays of the supported types. Example `Double[]`, `int[]` etc.
-* Any `Set<E>` of the supported types. Example `Set<File>`, `Set<Long>`
-* Any `List<E>` of the supported types. Example `List<Class<?>>`, `List<Character>`
-* Any `Map<K, V>` of the supported types. Example `Map<String, Boolean>`, `Map<Integer, File>`
+**In addition to the above, this is also supported:**  
+Any of the following generic types (where the type argument(s) is any of the above supported types)
+* `java.util.LinkedHashSet<E>` (Example `LinkedHashSet<BigDecimal>`)
+* `java.util.Set<E>` (Example `Set<File>`)
+* `java.util.ArrayList<E>` (Example `ArrayList<Boolean>`)
+* `java.util.List<E>` (Example `List<Boolean>`)
+* `java.util.Collection<E>` (Example `Collection<Boolean>`)
+* `java.lang.Iterable<E>` (Example `Iterable<Boolean>`)
+* `java.util.LinkedHashMap<K,V>` (Example `LinkedHashMap<String, Boolean>`)
+* `java.util.Map<K,V>` (Example `Map<Short, Boolean>`)
+* Any arrays of the above supported types. Example `Double[]`, `int[]` etc.
 
 # Quick Guide
 ```java
@@ -38,13 +44,19 @@ This library parses a string (as read from an xml file for example) into java ty
 
 
 ### API-DOCS
-java-doc will be uploaded soon...
+java-doc will be uploaded soon!
 
 ### You got Questions/Feedback/Requests/contributions?
 Please create a "new issue" in the issue tracker [here at github](https://github.com/drapostolos/type-parser/issues), for any communication. 
 
 ### Maven artifact
-type-parser will be deployed in maven central repository: https://oss.sonatype.org/. anytime soon...
+```xml
+<dependency>
+  <groupId>com.github.drapostolos</groupId>
+  <artifactId>type-parser</artifactId>
+  <version>0.1.0</version>
+</dependency>
+```
 
 ## Usage Examples
-comming ...
+Comming soon...
