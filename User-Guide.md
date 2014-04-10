@@ -1,6 +1,8 @@
 # Type Parser Library
 
-This library parses a simple string (as read from a properties file, System property etc.) into a java type. Currently the following types (and primitives) are supported:
+This library parses a simple string (as read form a properties file, system property etc) into a java type. 
+
+Currently the following types (and primitives) are supported:
 
 * `java.lang.Long` (`long`)
 * `java.lang.Boolean` (`boolean`)
@@ -19,15 +21,15 @@ This library parses a simple string (as read from a properties file, System prop
 (more supported types will be added in next release: 0.2.0)
 
 **In addition to the above, this is also supported:**  
-Any of the following generic types (where the type argument(s) is any of the above supported types)
-* `java.util.LinkedHashSet<E>` (Example `LinkedHashSet<BigDecimal>`)
-* `java.util.Set<E>` (Example `Set<File>`)
-* `java.util.ArrayList<E>` (Example `ArrayList<Boolean>`)
-* `java.util.List<E>` (Example `List<Boolean>`)
-* `java.util.Collection<E>` (Example `Collection<Boolean>`)
-* `java.lang.Iterable<E>` (Example `Iterable<Boolean>`)
-* `java.util.LinkedHashMap<K,V>` (Example `LinkedHashMap<String, Boolean>`)
-* `java.util.Map<K,V>` (Example `Map<Short, Boolean>`)
+Any of the following generic types (where the type argument E is any of the above supported types)
+* `java.util.LinkedHashSet<E>`
+* `java.util.Set<E>` 
+* `java.util.ArrayList<E>` 
+* `java.util.List<E>` 
+* `java.util.Collection<E>` 
+* `java.lang.Iterable<E>` 
+* `java.util.LinkedHashMap<K,V>` 
+* `java.util.Map<K,V>` 
 * Any arrays of the above supported types. Example `Double[]`, `int[]` etc.
 
 # Quick Guide
