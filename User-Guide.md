@@ -17,8 +17,8 @@ Currently the following types (and primitives) are supported:
 * `java.lang.String`
 * `java.lang.Class<T>`
 * `java.lang.Enum<E>` (Actually any Enum type)
-* Any class T that contains a static factory method with the following signature `T.valueOf(String)`. For example any `Enum` class. 
-
+* Any class T that contains a static factory method with the following signature `T.valueOf(String)` and returns T. For example any `Enum` class. 
+ 
 (more supported types will be added in next release: 0.2.0)
 
 **In addition to the above, this is also supported:**  
