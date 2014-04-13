@@ -1,9 +1,9 @@
 # Type Parser Library
 
 This library parses a simple string (as read form a properties file, system property etc) into a java type. 
+Typically it is used together with reflection by finding the java type in runtime (with `java.lang.reflect.Method.getGenericParameterTypes()` or `getGenericParameterTypes()`) 
 
-Currently the following types (and primitives) are supported:
-
+### Supported types and primitives
 * `java.lang.Long` (`long`)
 * `java.lang.Boolean` (`boolean`)
 * `java.lang.Character` (`char`)
@@ -21,7 +21,7 @@ Currently the following types (and primitives) are supported:
 * Any array class of the above types. Example Double[], int[] etc. 
 (more supported types will be added in next release: 0.2.0)
 
-**In addition to the above, this is also supported:**  
+### Supported Generic types
 Any of the following generic types (where the type arguments E, K or V are any of the above supported types)
 * `java.util.LinkedHashSet<E>`
 * `java.util.Set<E>` 
