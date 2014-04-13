@@ -19,7 +19,7 @@ Typically a type-parser is used together with reflection by finding out the java
 * `java.lang.Class<T>`
 * `java.lang.Enum<E>` (Actually any Enum type)
 * Any class T that contains a static factory method with the following signature `T.valueOf(String)` and returns T. For example any `Enum` class.  
-* Any array class of the above types. Example Double[], int[] etc. 
+* Any array class of the above types. Example `File[]`, `int[]` etc.  
 (more supported types will be added in next release: 0.2.0)
 
 ### Supported Generic types
