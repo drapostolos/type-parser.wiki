@@ -17,12 +17,12 @@ Currently the following types (and primitives) are supported:
 * `java.lang.String`
 * `java.lang.Class<T>`
 * `java.lang.Enum<E>` (Actually any Enum type)
-* Any class T that contains a static factory method with the following signature `T.valueOf(String)` and returns T. For example any `Enum` class. 
- 
+* Any class T that contains a static factory method with the following signature `T.valueOf(String)` and returns T. For example any `Enum` class.  
+* Any array class of the above types. Example Double[], int[] etc. 
 (more supported types will be added in next release: 0.2.0)
 
 **In addition to the above, this is also supported:**  
-Any of the following generic types (where the type argument E is any of the above supported types)
+Any of the following generic types (where the type arguments E, K or V are any of the above supported types)
 * `java.util.LinkedHashSet<E>`
 * `java.util.Set<E>` 
 * `java.util.ArrayList<E>` 
@@ -31,7 +31,6 @@ Any of the following generic types (where the type argument E is any of the abov
 * `java.lang.Iterable<E>` 
 * `java.util.LinkedHashMap<K,V>` 
 * `java.util.Map<K,V>` 
-* Any arrays of the above supported types. Example `Double[]`, `int[]` etc.
 
 # Quick Guide
 ```java
