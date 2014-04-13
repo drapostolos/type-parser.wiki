@@ -73,6 +73,7 @@ Any of the following generic types (where the type arguments E, K or V are any o
 
 ### API-DOCS
 java-doc will be uploaded soon!
+http://www.labelscans.com/javadoc/type-parser/latest/apidocs/
 
 ### You got Questions/Feedback/Requests/contributions?
 Please create a "new issue" in the issue tracker [here at github](https://github.com/drapostolos/type-parser/issues), for any communication. 
