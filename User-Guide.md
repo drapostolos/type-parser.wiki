@@ -1,6 +1,6 @@
 # Type Parser Library
 
-This library parses a simple string (as read form a properties file, system property etc) into a java type. 
+This library parses a simple string (as read form a properties file, system property, JVM argument etc) into a java type. 
 Typically it is used together with reflection by finding the java type in runtime (with `java.lang.reflect.Method.getGenericParameterTypes()` or `getGenericReturnType()`) 
 
 ### Supported types and primitives
