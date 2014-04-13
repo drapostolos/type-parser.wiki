@@ -40,15 +40,15 @@ Any of the following generic types (where the type arguments E, K or V are any o
         // Create a StringToTypeParser instance with default settings.
         StringToTypeParser parser = StringToTypeParser.newBuilder().build();
 
-        // in the most simple form, convert a string to Integer type. 
-        // Type known at compile time.
+        // in the most simple form, convert a string to Integer type,
+        // when type known at compile time.
         Integer i = parser.parse("1", Integer.class);
 
         // Split a comma separated string to a Set of Integers, 
-        // when type is know at compile time. 
+        // when type is known at compile time. 
         Set<Integer> setOfInts = parser.parse("1,2,3,4", new GenericType<Set<Integer>>() {});
 
-        // Split a comma separated string to a List of Booleans 
+        // Split a comma separated string to a List of Booleans.
         List<Boolean> listOfBooleans = parser.parse("true, false, false", new GenericType<List<Boolean>>() {});
 
         // Split a comma separated string to an array of float. 
@@ -58,9 +58,9 @@ Any of the following generic types (where the type arguments E, K or V are any o
         Map<String, File> mapOfFiles = parser.parse("f1=C:\\temp\\f1.txt,f2=C:\\temp\\f2.txt",
                 new GenericType<Map<String, File>>() {});
 
-        // Read parameter type with reflection and convert the input 
+        // Find the parameter type in runtime with reflection and convert the input 
         // string to that type. Invoke method with converted parameter.
-        Method m = ...; // get Method "m" object
+        Method m = ...; // get Method object for method "m" (see below)
         Object parameter = parser.parseType("1,2,3,4", m.getGenericParameterTypes()[0]);
         m.invoke(null, parameter);
     }
