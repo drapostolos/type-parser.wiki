@@ -14,7 +14,7 @@ Currently the following types (and primitives) are supported:
 * `java.lang.Double` (`double`)
 * `java.math.BigDecimal`
 * `java.io.File`
-* `java.lang.String`
+* `java.lang.String` (obviously)
 * `java.lang.Class<T>`
 * `java.lang.Enum<E>` (Actually any Enum type)
 * Any class T that contains a static factory method with the following signature `T.valueOf(String)` and returns T. For example any `Enum` class.  
@@ -34,14 +34,38 @@ Any of the following generic types (where the type arguments E, K or V are any o
 
 # Quick Guide
 ```java
-    StringToTypeParser parser = StringToTypeParser.newBuilder().build();
-    
-    Integer i = parser.parse("1", Integer.class);
-    Set<Integer> setOfInts = parser.parse("1,2,3,4", new GenericType<Set<Integer>>(){});
-    List<Boolean> listOfBooleans = parser.parse("true, false, false", new GenericType<List<Boolean>>(){});
-    float[] arrayOfFloat = parser.parse("1.3, .4, 3.56", float[].class);
-    Map<String, File> mapOfFiles = parser.parse("f1=C:\\temp\\f1.txt,f2=C:\\temp\\f2.txt", new GenericType<Map<String, File>>(){});
+    public static void main(String[] args) throws Throwable {
+        // Create a StringToTypeParser instance with default settings.
+        StringToTypeParser parser = StringToTypeParser.newBuilder().build();
 
+        // in the most simple form, convert a string to Integer type. 
+        // Type known at compile time.
+        Integer i = parser.parse("1", Integer.class);
+
+        // Split a comma separated string to a Set of Integers, 
+        // when type is know at compile time. 
+        Set<Integer> setOfInts = parser.parse("1,2,3,4", new GenericType<Set<Integer>>() {});
+
+        // Split a comma separated string to a List of Booleans 
+        List<Boolean> listOfBooleans = parser.parse("true, false, false", new GenericType<List<Boolean>>() {});
+
+        // Split a comma separated string to an array of float. 
+        float[] arrayOfFloat = parser.parse("1.3, .4, 3.56", float[].class);
+
+        // Split a comma separated string to a Map of String and File. 
+        Map<String, File> mapOfFiles = parser.parse("f1=C:\\temp\\f1.txt,f2=C:\\temp\\f2.txt",
+                new GenericType<Map<String, File>>() {});
+
+        // Read parameter type with reflection and convert the input 
+        // string to that type. Invoke method with converted parameter.
+        Method m = ...; // get Method "m" object
+        Object parameter = parser.parseType("1,2,3,4", m.getGenericParameterTypes()[0]);
+        m.invoke(null, parameter);
+    }
+
+    void m(List<Integer> ints) {
+        // do something with a list of integers
+    }
 ```
 
 
