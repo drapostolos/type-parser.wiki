@@ -3,7 +3,8 @@
 This library parses a simple string (as read form a properties file, system property, JVM argument etc)  
 into a java type. The type can be of generic or non-generic type.
  
-Typically a type-parser is used together with reflection to find out the java type in runtime (with `java.lang.reflect.Method.getGenericParameterTypes()` or `getGenericReturnType()`) and then convert the string to that type.
+Typically a type-parser is used together with reflection to find out the java type in runtime (with  `java.lang.reflect.Method.getGenericParameterTypes()` or `getGenericReturnType()`)  
+and then convert the string to that type.
 
 ### Supported types and primitives
 * `java.lang.Long` (`long`)
@@ -19,7 +20,8 @@ Typically a type-parser is used together with reflection to find out the java ty
 * `java.lang.String` (obviously)
 * `java.lang.Class<T>`
 * `java.lang.Enum<E>` (Actually any Enum type)
-* Any class T that contains a static factory method with the following signature `T.valueOf(String)` and returns T.   
+* Any class T that contains a static factory method with the following signature `T.valueOf(String)`  
+and returns T.   
 * Any array class of the above types. Example `File[]`, `int[]` etc.  
   
 (more supported types will be added in next release: 0.2.0)
@@ -89,11 +91,10 @@ Please create a "new issue" in the issue tracker [here at github](https://github
 
 # Usage Examples
 
-
 ### Parse a string to a type
 When target type is known at compile time, use either one of these two methods: 
-`StringToTypeParser.parse(java.lang.String, java.lang.Class<?>)` 
-`StringToTypeParser.parse(java.lang.String, GenericType<T>)` 
+`StringToTypeParser.parse(java.lang.String, java.lang.Class<?>)`  
+`StringToTypeParser.parse(java.lang.String, GenericType<T>)`  
 as follow: 
 ```java
     public enum SomeEnum {THIS, OR, THAT}
