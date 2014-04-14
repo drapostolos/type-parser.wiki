@@ -108,6 +108,7 @@ as follow:
         BigDecimal bigDecimal = parser.parse("33", BigDecimal.class);
         boolean b = parser.parse("true", boolean.class);
         Class<?> longClass1 = parser.parse("java.lang.Long", Class.class);
+SomeEnum someEnum = parser.parse("THAT", SomeEnum.class);
     }
 ```
 Note! When target type is of generic-type, java does not provide a good way to extract the generic type. 
