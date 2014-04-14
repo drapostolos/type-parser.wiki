@@ -59,9 +59,10 @@ Any of the following generic types (where the type arguments E, K or V are any o
                 new GenericType<Map<String, File>>() {});
 
         // Find the parameter type in runtime with reflection and convert the input 
-        // string to that type. Invoke method with converted parameter.
-        Method m = ...; // get Method object for method "m" (see below)
+        // string to that type. 
+        Method m = ...; // get Method object for method "m" (see method below)
         Object parameter = parser.parseType("1,2,3,4", m.getGenericParameterTypes()[0]);
+        // Invoke method with converted parameter.
         m.invoke(null, parameter);
     }
 
