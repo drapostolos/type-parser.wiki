@@ -1,8 +1,9 @@
 # Type Parser Library
 
-This library parses a simple string (as read form a properties file, system property, JVM argument etc) into a java type. The type can be of generic or non-generic type.
+This library parses a simple string (as read form a properties file, system property, JVM argument etc) 
+into a java type. The type can be of generic or non-generic type.
  
-Typically a type-parser is used together with reflection by finding out the java type in runtime (with `java.lang.reflect.Method.getGenericParameterTypes()` or `getGenericReturnType()`) and then convert the string to that type.
+Typically a type-parser is used together with reflection to find out the java type in runtime (with `java.lang.reflect.Method.getGenericParameterTypes()` or `getGenericReturnType()`) and then convert the string to that type.
 
 ### Supported types and primitives
 * `java.lang.Long` (`long`)
@@ -18,7 +19,7 @@ Typically a type-parser is used together with reflection by finding out the java
 * `java.lang.String` (obviously)
 * `java.lang.Class<T>`
 * `java.lang.Enum<E>` (Actually any Enum type)
-* Any class T that contains a static factory method with the following signature `T.valueOf(String)` and returns an instance of T.   
+* Any class T that contains a static factory method with the following signature `T.valueOf(String)` and returns T.   
 * Any array class of the above types. Example `File[]`, `int[]` etc.  
   
 (more supported types will be added in next release: 0.2.0)
@@ -34,7 +35,7 @@ Any of the following generic types (where the type arguments E, K or V are any o
 * `java.util.LinkedHashMap<K,V>` 
 * `java.util.Map<K,V>` 
 
-# Quick Guide
+## Quick Guide
 ```java
     public static void main(String[] args) throws Throwable {
         // Create a StringToTypeParser instance with default settings.
@@ -59,10 +60,10 @@ Any of the following generic types (where the type arguments E, K or V are any o
                 new GenericType<Map<String, File>>() {});
 
         // Find the parameter type in runtime with reflection and convert the input 
-        // string to that type. 
+        // string to that type.
         Method m = ...; // get Method object for method "m" (see method below)
         Object parameter = parser.parseType("1,2,3,4", m.getGenericParameterTypes()[0]);
-        // Invoke method with converted parameter.
+        //  Invoke method with converted parameter.
         m.invoke(null, parameter);
     }
 
@@ -71,10 +72,8 @@ Any of the following generic types (where the type arguments E, K or V are any o
     }
 ```
 
-
 ### API-DOCS
-java-doc will be uploaded soon!
-http://www.labelscans.com/javadoc/type-parser/latest/apidocs/
+Latest javadoc is [here] (http://www.labelscans.com/javadoc/type-parser/latest/apidocs/).
 
 ### You got Questions/Feedback/Requests/contributions?
 Please create a "new issue" in the issue tracker [here at github](https://github.com/drapostolos/type-parser/issues), for any communication. 
@@ -88,5 +87,39 @@ Please create a "new issue" in the issue tracker [here at github](https://github
 </dependency>
 ```
 
-## Usage Examples
-Comming soon...
+# Usage Examples
+
+
+### Parse a string to a type
+When target type is known at compile time, use either one of these two methods: 
+`StringToTypeParser.parse(java.lang.String, java.lang.Class<?>)` 
+`StringToTypeParser.parse(java.lang.String, GenericType<T>)` 
+as follow: 
+```java
+    public enum SomeEnum {THIS, OR, THAT}
+    public static void main(String[] args) throws Throwable {
+        // Create a StringToTypeParser instance with default settings.
+        StringToTypeParser parser = StringToTypeParser.newBuilder().build();
+
+        // Parse input strings to various types known at compile time
+        Integer i = parser.parse("1", Integer.class);
+        File f = parser.parse("C:\\some\\path", File.class);
+        BigDecimal bigDecimal = parser.parse("33", BigDecimal.class);
+        boolean b = parser.parse("true", boolean.class);
+        Class<?> longClass1 = parser.parse("java.lang.Long", Class.class);
+    }
+```
+Note! When target type is of generic-type, java does not provide a good way to extract the generic type. 
+However, one (only?) way of doing it is with sub-classing. You need to subclass `GenericType<T>` 
+and provide the generic type arguments as follow:
+```java
+        Class<?> longClass = parser.parse("java.lang.Long", new GenericType<Class<?>>() {});
+        Class<Long> longCls = parser.parse("java.lang.Long", new GenericType<Class<Long>>() {});
+        List<Integer> integers = parser.parse("1,2,3,4,5", new GenericType<List<Integer>>() {});
+        Set<File> files = parser.parse("C:\\some\\path1, C:\\some\\path2", new GenericType<Set<File>>() {});
+```
+Note the ending `{}` since we are creating an anonymous subclass of `GenericType<T>` in above example.
+
+### Parse a string to a type with reflection
+
+ 
