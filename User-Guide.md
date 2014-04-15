@@ -37,6 +37,13 @@ Any of the following generic types (where the type arguments E, K or V are any o
 * `java.util.LinkedHashMap<K,V>` 
 * `java.util.Map<K,V>` 
 
+### Changes
+* Version v0.1.0  
+    * New features, enhancements:  
+        * Initial first release 
+    * Bugfixes: 
+        * None  
+
 ## Quick Guide
 ```java
     public static void main(String[] args) throws Throwable {
