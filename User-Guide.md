@@ -108,7 +108,7 @@ as follow:
         BigDecimal bigDecimal = parser.parse("33", BigDecimal.class);
         boolean b = parser.parse("true", boolean.class);
         Class<?> longClass1 = parser.parse("java.lang.Long", Class.class);
-SomeEnum someEnum = parser.parse("THAT", SomeEnum.class);
+        SomeEnum someEnum = parser.parse("THAT", SomeEnum.class);
     }
 ```
 Note! When target type is of generic-type, java does not provide a good way to extract the generic type. 
@@ -120,8 +120,34 @@ and provide the generic type arguments as follow:
         List<Integer> integers = parser.parse("1,2,3,4,5", new GenericType<List<Integer>>() {});
         Set<File> files = parser.parse("C:\\some\\path1, C:\\some\\path2", new GenericType<Set<File>>() {});
 ```
-Note the ending `{}` since we are creating an anonymous subclass of `GenericType<T>` in above example.
+Note the ending `{}` since we are creating an anonymous subclass of `GenericType<T>` in above example. 
+Note also in above examples when parsing a string to one of the `java.util.Collection` types (or   `java.util.Map`) the input string is by default split with a comma `,`. 
 
-### Parse a string to a type with reflection
+### Parse a string to a type known only in runtime
+The typically usage of this library is to get the target type in runtime with reflection. 
+Consider the follown class: 
+```java
+public class ClassWithMethods {
 
+    public String methodA(List<Integer> intList, File file) {
+        return "intList: " + intList + " ; file: " + file;
+    }
+
+    public String methodB(int[] intArray, String str) {
+        return "intArray: " + intArray + " ; str: " + str;
+    }
+}
+```
+
+to be continued...
+
+
+### Construct a StringToTypeParser
+Comming...
+### Preprocess the input string
+Comming...
+### Set your own split strategy
+Comming...
+### Register your own TypeParsers
+Comming...
  
