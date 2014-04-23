@@ -23,8 +23,11 @@ and then convert the string to that type.
 * Any class T that contains a static factory method with the following signature `T.valueOf(String)`  
 and returns T.   
 * Any array class of the above types. Example `File[]`, `int[]` etc.  
+* #`java.math.BigInteger`
+* #`java.net.URI`
+* #`java.net.URL`
   
-(more supported types will be added in next release: 0.2.0)
+(# supported types to come in next release: v0.2.0)
 
 ### Supported Generic types
 Any of the following generic types (where the type arguments E, K or V are any of the above supported types)
