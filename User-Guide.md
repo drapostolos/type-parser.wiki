@@ -20,14 +20,13 @@ and then convert the string to that type.
 * `java.lang.String` (obviously)
 * `java.lang.Class<T>`
 * `java.lang.Enum<E>` (Actually any Enum type)
+* `java.math.BigInteger`
+* `java.net.URI`
+* `java.net.URL`
 * Any class T that contains a static factory method with the following signature `T.valueOf(String)`  
 and returns T.   
 * Any array class of the above types. Example `File[]`, `int[]` etc.  
-* #`java.math.BigInteger`
-* #`java.net.URI`
-* #`java.net.URL`
   
-(# supported types to come in next release: v0.2.0)
 
 ### Supported Generic types
 Any of the following generic types (where the type arguments E, K or V are any of the above supported types)
@@ -41,6 +40,11 @@ Any of the following generic types (where the type arguments E, K or V are any o
 * `java.util.Map<K,V>` 
 
 ### Changes
+* Version v0.2.0  
+    * New features, enhancements:  
+        * TBD 
+    * Bugfixes: 
+        * TBD  
 * Version v0.1.0  
     * New features, enhancements:  
         * Initial first release 
@@ -50,8 +54,8 @@ Any of the following generic types (where the type arguments E, K or V are any o
 ## Quick Guide
 ```java
     public static void main(String[] args) throws Throwable {
-        // Create a StringToTypeParser instance with default settings.
-        StringToTypeParser parser = StringToTypeParser.newBuilder().build();
+        // Create a TypeParser instance with default settings.
+        TypeParser parser = TypeParser.newBuilder().build();
 
         // in the most simple form, convert a string to Integer type,
         // when type known at compile time.
@@ -95,7 +99,7 @@ Please create a "new issue" in the issue tracker [here at github](https://github
 <dependency>
   <groupId>com.github.drapostolos</groupId>
   <artifactId>type-parser</artifactId>
-  <version>0.1.0</version>
+  <version>0.2.0</version>
 </dependency>
 ```
 
@@ -103,14 +107,14 @@ Please create a "new issue" in the issue tracker [here at github](https://github
 
 ### Parse a string to a type
 When target type is known at compile time, use either one of these two methods: 
-`StringToTypeParser.parse(java.lang.String, java.lang.Class<?>)`  
-`StringToTypeParser.parse(java.lang.String, GenericType<T>)`  
+`TypeParser.parse(java.lang.String, java.lang.Class<?>)`  
+`TypeParser.parse(java.lang.String, GenericType<T>)`  
 as follow: 
 ```java
     public enum SomeEnum {THIS, OR, THAT}
     public static void main(String[] args) throws Throwable {
-        // Create a StringToTypeParser instance with default settings.
-        StringToTypeParser parser = StringToTypeParser.newBuilder().build();
+        // Create a TypeParser instance with default settings.
+        TypeParser parser = TypeParser.newBuilder().build();
 
         // Parse input strings to various types known at compile time
         Integer i = parser.parse("1", Integer.class);
@@ -135,7 +139,7 @@ Note also in above examples when parsing a string to one of the `java.util.Colle
 
 ### Parse a string to a type known only in runtime
 The typically usage of this library is to get the target type in runtime with reflection. 
-Consider the follown class: 
+Consider the followinn class: 
 ```java
 public class ClassWithMethods {
 
@@ -152,7 +156,7 @@ public class ClassWithMethods {
 to be continued...
 
 
-### Construct a StringToTypeParser
+### Construct a TypeParser
 Comming...
 ### Preprocess the input string
 Comming...
