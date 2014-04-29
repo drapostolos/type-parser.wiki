@@ -39,35 +39,6 @@ Any of the following generic types (where the type arguments E, K or V are any o
 * `java.util.LinkedHashMap<K,V>` 
 * `java.util.Map<K,V>` 
 
-### Changes
-**Version v0.2.0**
-* New features, enhancements:  
-    * [NBC] Renamed these classes/interface/methods according to issue [#10](../issues/10)
-        * `interface TypeParser` -> `interface Parser`
-        * `class StringToTypeParser` -> `class TypeParser`
-        * `StringToTypeParserBuilder` -> `TypeParserBuilder`
-        * `StringToTypeParserBuilder.registerTypeParser(...)` -> `registerParser(...)`
-        * `StringToTypeParserBuilder.unregisterTypeParser(...)` -> `unregisterParser(...)`
-    * Possible to register `Parser` for all sub-classes of a super-class according to issue [#7](../issues/7)
-        * see new method: `TypeParserBuilder.registerParserForTypesAssignableTo(Class<?>,                                                  Parser<?>)`
-    * Added support for these java types
-        * `java.net.URL`
-        * `java.net.URI`
-        * `java.math.BigInteger`
-    * Re-factored unit tests
-    * Added these new methods according to issue [#11](../issues/11)
-        * `ParserHelper.getTargetClass() : Class<T>`
-        * `ParserHelper.getParameterizedClassArguments() : List<Class<T>>`
-        * `ParserHelper.getParameterizedClassArgumentByIndex(int index) : Class<T>`
-* Bugfixes: 
-    * It is not possible to parse string to Class<Long> [#5](../issues/5)
-
-**Version v0.1.0**
-* New features, enhancements:  
-    * Initial first release 
-* Bugfixes: 
-    * None  
-
 ## Quick Guide
 ```java
     public static void main(String[] args) throws Throwable {
@@ -119,6 +90,35 @@ Please create a "new issue" in the issue tracker [here at github](https://github
   <version>0.2.0</version>
 </dependency>
 ```
+
+### Changes
+**Version v0.2.0**
+* New features, enhancements:  
+    * [NBC] Renamed these classes/interface/methods according to issue [#10](../issues/10)
+        * `interface TypeParser` -> `interface Parser`
+        * `class StringToTypeParser` -> `class TypeParser`
+        * `StringToTypeParserBuilder` -> `TypeParserBuilder`
+        * `StringToTypeParserBuilder.registerTypeParser(...)` -> `registerParser(...)`
+        * `StringToTypeParserBuilder.unregisterTypeParser(...)` -> `unregisterParser(...)`
+    * Possible to register `Parser` for all sub-classes of a super-class according to issue [#7](../issues/7)
+        * see new method: `TypeParserBuilder.registerParserForTypesAssignableTo(Class<?>,                                                  Parser<?>)`
+    * Added support for these java types
+        * `java.net.URL`
+        * `java.net.URI`
+        * `java.math.BigInteger`
+    * Re-factored unit tests
+    * Added these new methods according to issue [#11](../issues/11)
+        * `ParserHelper.getTargetClass() : Class<T>`
+        * `ParserHelper.getParameterizedClassArguments() : List<Class<T>>`
+        * `ParserHelper.getParameterizedClassArgumentByIndex(int index) : Class<T>`
+* Bugfixes: 
+    * It is not possible to parse string to `Class<Long>` [#5](../issues/5)
+
+**Version v0.1.0**
+* New features, enhancements:  
+    * Initial first release 
+* Bugfixes: 
+    * None  
 
 # Usage Examples
 
