@@ -60,7 +60,7 @@ Any of the following generic types (where the type arguments E, K or V are any o
         * `ParserHelper.getParameterizedClassArguments() : List<Class<T>>`
         * `ParserHelper.getParameterizedClassArgumentByIndex(int index) : Class<T>`
 * Bugfixes: 
-    * It is not possible to parse string to Class<Long> [#7](../issues/7)
+    * It is not possible to parse string to Class<Long> [#5](../issues/5)
 
 **Version v0.1.0**
 * New features, enhancements:  
