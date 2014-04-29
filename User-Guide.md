@@ -71,7 +71,7 @@ Any of the following generic types (where the type arguments E, K or V are any o
         m.invoke(null, parameter);
     }
 
-    void m(List<Integer> ints) {
+    static void m(List<Integer> ints) {
         // do something with a list of integers
     }
 ```
