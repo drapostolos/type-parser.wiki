@@ -3,7 +3,10 @@
 This library parses a simple string (as read form a properties file, system property, JVM argument etc)  
 into a java type. The type can be of generic or non-generic type.
  
-Typically a type-parser is used together with reflection to find out the java type in runtime (with  `java.lang.reflect.Method.getGenericParameterTypes()` or `getGenericReturnType()`)  
+Typically a type-parser is used together with reflection to find out the java type in runtime  
+with one of these methods:   
+`java.lang.reflect.Method.getGenericParameterTypes()`  or   
+`java.lang.reflect.Method.getGenericReturnType()`  
 and then convert the string to that type.
 
 ### Supported types and primitives
@@ -123,9 +126,9 @@ Please create a "new issue" in the issue tracker [here at github](https://github
 # Usage Examples
 
 ### Parse a string to a type
-When target type is known at compile time, use either one of these two methods: 
-`TypeParser.parse(java.lang.String, java.lang.Class<?>)`  
-`TypeParser.parse(java.lang.String, GenericType<T>)`  
+When target type is known at compile time, use either one of these two methods:  
+`TypeParser.parse(String, Class<?>)`  
+`TypeParser.parse(String, GenericType<T>)`  
 as follow: 
 ```java
     public enum SomeEnum {THIS, OR, THAT}
@@ -155,24 +158,76 @@ Note the ending `{}` since we are creating an anonymous subclass of `GenericType
 Note also in above examples when parsing a string to one of the `java.util.Collection` types (or   `java.util.Map`) the input string is by default split with a comma `,`. 
 
 ### Parse a string to a type known only in runtime
-The typically usage of this library is to get the target type in runtime with reflection. 
-Consider the followinn class: 
-```java
-public class ClassWithMethods {
+The typically usage of this library is to call a method with reflection, where the parameter values are fetch from some source (.properties file, JVM arguments, xml file etc.) and the parameter types are read from the method signature with reflection. 
+ 
 
-    public String methodA(List<Integer> intList, File file) {
-        return "intList: " + intList + " ; file: " + file;
+Consider the following class containing two methods, which takes two arguments respectively,
+```java
+import java.io.File;
+import java.util.List;
+
+public class ClassWithMethods {
+    public enum SomeEnum {THIS, OR, THAT}
+
+    public String m1(List<Integer> intList, File file) throws Exception {
+        return String.format("m1(%s, %s),", intList, file);
     }
 
-    public String methodB(int[] intArray, String str) {
-        return "intArray: " + intArray + " ; str: " + str;
+    public String m2(SomeEnum someEnum, Class<?> type) {
+        return String.format("m2(%s, %s),", someEnum, type);
     }
 }
 ```
+ 
+where the following `args.properties` file is located in the root of the classpath.
+``` properties
+m1.arg0 = 1,2,3,4 
+m1.arg1 = C:\\temp 
+m2.arg0 = THAT 
+m2.arg1 = java.lang.Long
+```
+ 
 
-to be continued...
+This code creates an instance of the `ClassWithMethods` and call each methods 
+with the parameters found in the `args.properties` file. The parameters are
+converted to the types according to the method signature.
+ 
+```java
+public class ReflectionDemo {
+    private static TypeParser parser = TypeParser.newBuilder().build();
 
+    public static void main(String[] args) throws Throwable {
+        // load a properties file named "args.properties" in root of classpath.
+        Properties props = new Properties();
+        props.load(ClassLoader.getSystemResourceAsStream("args.properties"));
 
+        // Create the instance to call methods on
+        ClassWithMethods o = new ClassWithMethods();
+
+        // Call each method with parameters from args.properties 
+        for (Method m : o.getClass().getDeclaredMethods()) {
+            int i = 0;
+            List<Object> params = new ArrayList<Object>();
+            for (Type t : m.getGenericParameterTypes()) {
+                String key = m.getName() + ".arg" + i;
+                String value = props.getProperty(key);
+                params.add(parser.parseType(value, t));
+                i++;
+            }
+            Object result = m.invoke(o, params.toArray());
+            System.out.println("invoke: " + result);
+        }
+    }
+}
+```
+ 
+Console output is
+```
+invoke: m2(THAT, class java.lang.Long),
+invoke: m1([1, 2, 3, 4], C:\temp),
+```
+ 
+ 
 ### Construct a TypeParser
 Comming...
 ### Preprocess the input string
