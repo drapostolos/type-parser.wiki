@@ -1,12 +1,12 @@
 # Type Parser Library
 
-This library parses a simple string (as read form a properties file, system property, JVM argument etc) into a java type. The type can be of generic or non-generic type.
+This library parses a simple string (as read form a properties file, system property, JVM argument etc) into a java type. The type can be generic (e.g. `Collection`, `Map` etc) or non-generic type (e.g. `File`, `Integer`, `Enum` etc).
  
 Typically a type-parser is used together with reflection to find out the java type in runtime with one of these methods:   
 * `java.lang.reflect.Method.getGenericParameterTypes()` 
 * `java.lang.reflect.Method.getGenericReturnType()` 
 
-and then convert the string to that type.
+and then convert the simple string to that type.
 
 ### Supported types and primitives
 * `java.lang.Long` (`long`)
@@ -57,9 +57,11 @@ Any of the following generic types (where the type arguments E, K or V are any o
         // Split a comma separated string to a Set of Integers, 
         // when type is known at compile time. 
         Set<Integer> setOfInts = parser.parse("1,2,3,4", new GenericType<Set<Integer>>() {});
+        // or an empty Set<Integer> when input string is "null".
+        Set<Integer> i = parser.parse("null", new GenericType<Set<Integer>>() {}); 
 
         // Split a comma separated string to a List of Booleans.
-        List<Boolean> listOfBooleans = parser.parse("true, false, false", new GenericType<List<Boolean>>() {});
+        List<Boolean> listOfBooleans = parser.parse("true, false", new GenericType<List<Boolean>>() {});
 
         // Split a comma separated string to an array of float. 
         float[] arrayOfFloat = parser.parse("1.3, .4, 3.56", float[].class);
@@ -72,7 +74,7 @@ Any of the following generic types (where the type arguments E, K or V are any o
         // string to that type.
         Method m = ...; // get Method object for method "m" (see method below)
         Object parameter = parser.parseType("1,2,3,4", m.getGenericParameterTypes()[0]);
-        //  Invoke method with converted parameter.
+        //  Invoke method with parameter converted to a List<Integer>.
         m.invoke(null, parameter);
     }
 
@@ -88,7 +90,7 @@ Latest javadoc is [here] (http://www.labelscans.com/javadoc/type-parser/latest/a
 Please create a "new issue" in the issue tracker [here at github](https://github.com/drapostolos/type-parser/issues), for any communication. 
 
 ### Maven artifact
-Available in the Sonatype Central Repository (http://central.sonatype.org/)
+Available in the Sonatype [Central Repository](http://central.sonatype.org/)
 ```xml
 <dependency>
   <groupId>com.github.drapostolos</groupId>
@@ -130,7 +132,7 @@ Available in the Sonatype Central Repository (http://central.sonatype.org/)
 
 ### Parse a string to a type
 When target type is known at compile time, use either one of these two methods:  
-`TypeParser.parse(String, Class<?>)`  
+`TypeParser.parse(String, Class<T>)`  
 `TypeParser.parse(String, GenericType<T>)`  
 as follow: 
 ```java
@@ -146,6 +148,10 @@ as follow:
         boolean b = parser.parse("true", boolean.class);
         Class<?> longClass1 = parser.parse("java.lang.Long", Class.class);
         SomeEnum someEnum = parser.parse("THAT", SomeEnum.class);
+
+        // NOTE parsing the string "null" will result in a null object for non-collection types
+        Integer i = parser.parse("1", Integer.class);
+
     }
 ```
 Note! When target type is of generic-type, java does not provide a good way to extract the generic type. 
@@ -156,9 +162,13 @@ and provide the generic type arguments as follow:
         Class<Long> longCls = parser.parse("java.lang.Long", new GenericType<Class<Long>>() {});
         List<Integer> integers = parser.parse("1,2,3,4,5", new GenericType<List<Integer>>() {});
         Set<File> files = parser.parse("C:\\some\\path1, C:\\some\\path2", new GenericType<Set<File>>() {});
+
+        // NOTE parsing the string "null" will result in an empty collection
+        List<Integer> integers = parser.parse("null", new GenericType<List<Integer>>() {});
+
 ```
 Note the ending `{}` since we are creating an anonymous subclass of `GenericType<T>` in above example. 
-Note also in above examples when parsing a string to one of the `java.util.Collection` types (or   `java.util.Map`) the input string is by default split with a comma `,`. 
+Note also in above examples when parsing a string to one of the `java.util.Collection` types (or   `java.util.Map`) the input string is by default split with a comma `,` (the default behavior can be chagend with a `SplitStrategy` as described below). 
 
 ### Parse a string to a type known only in runtime
 The typically usage of this library is to call a method with reflection, where the parameter values are fetch from some source (.properties file, JVM arguments, xml file etc.) and the parameter types are read from the method signature with reflection. 
@@ -191,7 +201,7 @@ m2.arg1 = java.lang.Long
 ```
  
 
-This code creates an instance of the `ClassWithMethods` and call each methods 
+This code creates an instance of the `ClassWithMethods` and call each method 
 with the parameters found in the `args.properties` file. The parameters are
 converted to the types according to the method signature.
  
@@ -262,27 +272,67 @@ public interface InputPreprocessor {
 }
 ```
 
-The `InputPreprocessor.prepare(String, InputPreprocessorHelper)` method accepts the input string
-and returns a modified version of that string. In below example we strip off any trailing curly brackets appearing in the input string.
+The `prepare(String, InputPreprocessorHelper)` method accepts the input string
+and returns a modified (pre processed) version of that string. NOTE that returning a `null` object from the `prepare(...)` method has special meaning: 
+* if the `prepare(...)` method returns null for a `java.util.Collection<E>` target types (such as List, Set, Map etc.) an empty collection is returned when calling `TypeParser.parse*(input, targetType)`.
+* if the `prepare(...)` method returns null for supported target types other than above a `null` object is returned when calling `TypeParser.parse*(input, targetType)`.
 
 See [javadoc](http://www.labelscans.com/javadoc/type-parser/latest/apidocs/index.html?com/github/drapostolos/typeparser/InputPreprocessor.html) for the `InputPreprocessor` interface for its full contract.
 
+In below example we strip off any trailing curly brackets appearing in the input string.
 
-A `TypeParser`can be configured as follow, to allow pre-processing of the input string.
-to be continued...
+```java
+    public class MyInputPreprocessor implements InputPreprocessor {
+        @Override
+        public String prepare(String input, InputPreprocessorHelper arg1) {
+            // replaces first '{' and last '}' with "" (empty string)
+            String result = input.replaceAll("^\\{", "").replaceAll("\\}$", "");
+
+            if (result.trim().equalsIgnoreCase("null")) {
+                return null;
+            }
+            return result;
+        }
+    }
+```
+
 ```java
     public static void main(String[] args) {
 
         TypeParser parser = TypeParser.newBuilder()
                 .setInputPreprocessor(new MyInputPreprocessor())
                 .build();
+
+        List<String> intList = parser.parse("{1,2,3}", new GenericType<List<String>>() {});
+        System.out.println("intList: " + intList);
+
+        List<String> emptyList = parser.parse("null", new GenericType<List<String>>() {});
+        System.out.println("size: " + emptyList.size());
+
+        File f = parser.parse("null", File.class);
+        System.out.println("is file null? " + (f == null));
     }
 ```
 
+Console output is
+```
+intList: [1, 2, 3]
+size: 0
+is file null? true
+```
 
-Comming...
+Have a look at the [javadoc](http://www.labelscans.com/javadoc/type-parser/latest/apidocs/com/github/drapostolos/typeparser/InputPreprocessorHelper.html) for `InputPreprocessorHelper` for helper functionality useful when pre processing the input string.
+
+
 ### Set your own split strategy
-Comming...
-### Register your own TypeParsers
-Comming...
+User guide is Comming...
+
+### Register your own Parser
+User guide is Comming...
+
+### Register your own Parser for all subclasses of a specific class
+User guide is Comming...
+
+### Alternatively Implement a static factory method
+User guide is Comming...
  
