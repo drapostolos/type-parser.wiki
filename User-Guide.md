@@ -284,7 +284,7 @@ In below example we strip off any trailing curly brackets appearing in the input
 ```java
     public class MyInputPreprocessor implements InputPreprocessor {
         @Override
-        public String prepare(String input, InputPreprocessorHelper arg1) {
+        public String prepare(String input, InputPreprocessorHelper helper) {
             // replaces first '{' and last '}' with "" (empty string)
             String result = input.replaceAll("^\\{", "").replaceAll("\\}$", "");
 
