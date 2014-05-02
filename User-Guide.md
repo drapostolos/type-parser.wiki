@@ -228,9 +228,55 @@ invoke: m1([1, 2, 3, 4], C:\temp),
 ```
  
  
-### Construct a TypeParser
-Comming...
+## Construct a TypeParser
+This is the way to construct a `TypeParser` with default settings:
+```java
+TypeParser parser = TypeParser.newBuilder().build();
+```
+
+The `TypeParser` has a few configuration options, where some of those options are set like this:
+```java
+    public static void main(String[] args) {
+
+        TypeParser parser = TypeParser.newBuilder()
+                .registerParser(Class<?>, Parser)
+                .registerParserForTypesAssignableTo(Class<?>, Parser)
+                .setInputPreprocessor(InputPreprocessor)
+                .setKeyValueSplitStrategy(SplitStrategy)
+                .setSplitStrategy(SplitStrategy)
+                .unregisterParser(Class<?>)
+                .build();
+    }
+```
+For additional configuration possibilities have a look at the [javadoc] (http://www.labelscans.com/javadoc/type-parser/latest/apidocs/index.html?com/github/drapostolos/typeparser/TypeParserBuilder.html) for the `TypeParserBuilder` class.
+ 
+ 
 ### Preprocess the input string
+A `TypeParser` can be configured to pre process the input string in a customized way, by implementing this interface 
+```java
+public interface InputPreprocessor {
+    String prepare(String input, InputPreprocessorHelper helper);
+}
+```
+
+The `InputPreprocessor.prepare(String, InputPreprocessorHelper)` method accepts the input string
+and returns a modified version of that string. In below example we strip off any trailing curly brackets appearing in the input string.
+
+See [javadoc](http://www.labelscans.com/javadoc/type-parser/latest/apidocs/index.html?com/github/drapostolos/typeparser/InputPreprocessor.html) for the `InputPreprocessor` interface for its full contract.
+
+
+A `TypeParser`can be configured as follow, to allow pre-processing of the input string.
+to be continued...
+```java
+    public static void main(String[] args) {
+
+        TypeParser parser = TypeParser.newBuilder()
+                .setInputPreprocessor(new MyInputPreprocessor())
+                .build();
+    }
+```
+
+
 Comming...
 ### Set your own split strategy
 Comming...
