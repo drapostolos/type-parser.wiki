@@ -51,6 +51,9 @@ Any of the following generic types (where the type arguments E, K or V are any o
         // when type known at compile time.
         Integer i = parser.parse("1", Integer.class);
 
+        // The string "null" will by default be parsed to a null Object
+        Integer i = parser.parse("null", Integer.class); // returns a null object.
+
         // Split a comma separated string to a Set of Integers, 
         // when type is known at compile time. 
         Set<Integer> setOfInts = parser.parse("1,2,3,4", new GenericType<Set<Integer>>() {});
@@ -85,6 +88,7 @@ Latest javadoc is [here] (http://www.labelscans.com/javadoc/type-parser/latest/a
 Please create a "new issue" in the issue tracker [here at github](https://github.com/drapostolos/type-parser/issues), for any communication. 
 
 ### Maven artifact
+Available in the Sonatype Central Repository (http://central.sonatype.org/)
 ```xml
 <dependency>
   <groupId>com.github.drapostolos</groupId>
