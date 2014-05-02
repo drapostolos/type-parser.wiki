@@ -5,8 +5,9 @@ into a java type. The type can be of generic or non-generic type.
  
 Typically a type-parser is used together with reflection to find out the java type in runtime  
 with one of these methods:   
-`java.lang.reflect.Method.getGenericParameterTypes()`  or   
-`java.lang.reflect.Method.getGenericReturnType()`  
+* `java.lang.reflect.Method.getGenericParameterTypes()` 
+* `java.lang.reflect.Method.getGenericReturnType()` 
+
 and then convert the string to that type.
 
 ### Supported types and primitives
