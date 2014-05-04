@@ -25,8 +25,7 @@ and then convert the simple string to that type.
 * `java.math.BigInteger`
 * `java.net.URI`
 * `java.net.URL`
-* Any class T that contains a static factory method with the following signature `T.valueOf(String)`  
-and returns T.   
+* Any class T that contains a static factory method with the following signature `T.valueOf(String)` and returns T.   
 * Any array class of the above types. Example `File[]`, `int[]` etc.  
   
 
