@@ -167,7 +167,7 @@ and provide the generic type arguments as follow:
 
 ```
 Note the ending `{}` since we are creating an anonymous subclass of `GenericType<T>` in above example. 
-Note also in above examples when parsing a string to one of the `java.util.Collection` types (or   `java.util.Map`) the input string is by default split with a comma `,` (the default behavior can be chagend with a `SplitStrategy` as described below). 
+Note also in above examples when parsing a string to one of the `java.util.Collection<E>` types (or   `java.util.Map<K,V>`) the input string is by default split with a comma `,` (the default behavior can be changed with a `SplitStrategy` as described below). 
 
 ### Parse a string to a type known only in runtime
 The typically usage of this library is to call a method with reflection, where the parameter values are fetch from some source (.properties file, JVM arguments, xml file etc.) and the parameter types are read from the method signature with reflection. 
@@ -251,11 +251,11 @@ The `TypeParser` has a few configuration options, where some of those options ar
     public static void main(String[] args) {
 
         TypeParser parser = TypeParser.newBuilder()
+                .setInputPreprocessor(InputPreprocessor)
                 .registerParser(Class<?>, Parser)
                 .registerParserForTypesAssignableTo(Class<?>, Parser)
-                .setInputPreprocessor(InputPreprocessor)
-                .setKeyValueSplitStrategy(SplitStrategy)
                 .setSplitStrategy(SplitStrategy)
+                .setKeyValueSplitStrategy(SplitStrategy)
                 .unregisterParser(Class<?>)
                 .build();
     }
@@ -323,15 +323,30 @@ is file null? true
 Have a look at the [javadoc](http://www.labelscans.com/javadoc/type-parser/latest/apidocs/com/github/drapostolos/typeparser/InputPreprocessorHelper.html) for `InputPreprocessorHelper` for helper functionality useful when pre processing the input string.
 
 
-### Set your own split strategy
-User guide is Comming...
-
 ### Register your own Parser
+If you want to parse a string to a type not currently supported by the `TypeParser` (Could be your own custum class), then you can register a `Parser` for that type, by implementing this interface: 
+
+```java
+public interface Parser<T> {
+    T parse(String input, ParserHelper helper);
+}
+```
+
+and registering it like this:
+
+
+
+### Alternatively Implement a static factory method
 User guide is Comming...
 
 ### Register your own Parser for all subclasses of a specific class
 User guide is Comming...
 
-### Alternatively Implement a static factory method
+### Register your own Parser for generic classes
 User guide is Comming...
+
+### Set your own split strategy
+User guide is Comming...
+
+
  
