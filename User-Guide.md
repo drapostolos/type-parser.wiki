@@ -1,5 +1,7 @@
 # Type Parser Library
 
+[`This User Guide is under construction...`]
+
 This library parses a simple string (as read form a properties file, system property, JVM argument etc) into a java type. The type can be generic (e.g. `Collection<E>`, `Map<K,V>` etc) or non-generic type (e.g. `File`, `Integer`, `Enum` etc).
  
 Typically a type-parser is used together with reflection to find out the java type in runtime with one of these methods:   
