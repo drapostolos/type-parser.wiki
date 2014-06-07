@@ -255,7 +255,6 @@ The `TypeParser` has a few configuration options, where some of those options ar
         TypeParser parser = TypeParser.newBuilder()
                 .setInputPreprocessor(InputPreprocessor)
                 .registerParser(Class<?>, Parser)
-                .registerParserForTypesAssignableTo(Class<?>, Parser)
                 .setSplitStrategy(SplitStrategy)
                 .setKeyValueSplitStrategy(SplitStrategy)
                 .unregisterParser(Class<?>)
