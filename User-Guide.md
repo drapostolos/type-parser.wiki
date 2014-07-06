@@ -31,8 +31,8 @@ and then convert the simple string to that type.
 * Any class `T` that contains a static factory method with the following signature `T.valueOf(E)` and returns `T`,  where `E` is any of the above supported types.   
 * Any class `T` that contains a single argument constructor where its argument is of any of the above supported types.   
   
-### Supported Collection/Map/Array types:
-Where the type arguments `E`, `K` and `V` below are any of the supported types above.
+### Supported Array/Collection/Map types:
+(Where the type arguments `E`, `K` and `V` below are any of the supported types above)
 * Any array class of the above types. Example `File[]`, `int[]` etc.  
 * Collection subinterfaces:
   * `BlockingDeque<E>`, `BlockingQueue<E>`, `Collection<E>`, `List<E>`, `Set<E>`, `SortedSet<E>`, `NavigableSet<E>`, `Deque<E>`, `Queue<E>`.
