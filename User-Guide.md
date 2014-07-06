@@ -97,11 +97,43 @@ Available in the Sonatype [Central Repository](http://central.sonatype.org/)
 <dependency>
   <groupId>com.github.drapostolos</groupId>
   <artifactId>type-parser</artifactId>
-  <version>0.2.0</version>
+  <version>0.3.0</version>
 </dependency>
 ```
 
 ### Changes
+**Version v0.3.0**
+* New features, enhancements:
+    * Introduced `DynamicParser` interface, which gives clients a way to decide in runtime if a String can be parsed to any given type.
+    * [NBC] Removed method `TypeParserBuilder.registerParserForTypesAssignableTo(Class<?>, Parser<?>)` in favor of `DynamicParser` interface above.
+    * Introduced new `TypeParserException` which is now thrown when parsing process fails.
+    * [NBC] renamed `NoSuchRegisteredTypeParserException` to `NoSuchRegisteredParserException`
+    * Introduced new methods available in all `*Helper` classes
+       * `Type getTargetType()`
+       * `List<Class<T>> getParameterizedClassArguments()`
+       * `Class<T> getParameterizedClassArgumentByIndex(int)`
+       * `Class<T> getTargetClass()`
+       * `Class<T> getRawTargetClass()`
+       * `boolean isTargetTypeParameterized()`
+       * `boolean isTargetTypeAssignableTo(Class<?>)`
+       * `boolean isTargetTypeEqualTo(Class<?>)`
+       * `boolean isTargetTypeEqualTo(GenericType<?>)`
+       * `boolean isRawTargetClassAnyOf(Class<?>...)`
+    * Added support for these Map subinterfaces:
+       * `ConcurrentMap`, `ConcurrentNavigableMap`, `NavigableMap`, `SortedMap`
+    * Added support for these Map classes:
+       * `ConcurrentHashMap`, `ConcurrentSkipListMap`, `Hashtable`, `IdentityHashMap`, `HashMap`, `TreeMap`, `WeakHashMap`
+    * Added support for these Collection subinterfaces:
+       * `BlockingQueue`, `BlockingDeque`, `Deque`, `Queue`, `NavigableSet`, `SortedSet`, 
+    * Added support for these Collection classes:
+       * `ConcurrentLinkedQueue`, `ConcurrentSkipListSet`, `CopyOnWriteArrayList`, `CopyOnWriteArraySet`, `LinkedBlockingDeque`, `LinkedBlockingQueue`, `PriorityBlockingQueue`, `ArrayDeque`, `HashSet`, `LinkedList`, `PriorityQueue`, `Stack`, `TreeSet`, `Vector`
+    * Added support for custom made classes with a static `valueOf(...)` method, where the argument can be any supported type, not just String.
+    * Added support for custom made classes with a **private** static `valueOf(...)` method.
+    * Added support for custom made classes with a single argument constructor where the argument can be of any supported type.
+    * Added support for custom made classes with a **private** single argument constructor.
+* Bugfixes:
+    * None...
+
 **Version v0.2.0**
 * New features, enhancements:  
     * [NBC] Renamed these classes/interface/methods according to issue [#10](../issues/10)
