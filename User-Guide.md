@@ -2,13 +2,12 @@
 
 [`This User Guide is under construction...`]
 
-This library parses a simple string (as read form a properties file, system property, JVM argument etc) into a java type. The type can be either generic (e.g. `Collection<E>`, `Map<K,V>` etc), non-generic (e.g. `File`, `Integer`, `Enum` etc) or your own custom made classes.
+This library parses a simple string (as read form a properties file, xml file, system property, JVM argument etc) into a java type. The type can be either generic (e.g. `Collection<E>`, `Map<K,V>` etc), non-generic (e.g. `File`, `Integer`, `Enum`, `int[]` etc) or your own custom made classes.
  
 Typically a type-parser is used together with reflection to find out the java type in runtime with one of these methods:   
 * `java.lang.reflect.Method.getGenericParameterTypes()` 
 * `java.lang.reflect.Method.getGenericReturnType()` 
 * `java.lang.reflect.Field.getGenericType()` 
-* `java.lang.reflect.Field.getType()` 
 
 and then convert the simple string to that type.
 
@@ -29,11 +28,11 @@ and then convert the simple string to that type.
 * `java.lang.String` (obviously)
 * `java.lang.Class<?>`
 * `java.lang.Enum<?>` (Actually any Enum type)
-* Any class T that contains a static factory method with the following signature `T.valueOf(E)` and returns T,  where `E` is any of the above supported types.   
-* Any class T that contains a single argument constructor where its argument is of any of the above supported types.   
+* Any class `T` that contains a static factory method with the following signature `T.valueOf(E)` and returns `T`,  where `E` is any of the above supported types.   
+* Any class `T` that contains a single argument constructor where its argument is of any of the above supported types.   
   
 ### Supported Collection/Map/Array types:
-Where the type arguments E, K and V below are any of the supported types above.
+Where the type arguments `E`, `K` and `V` below are any of the supported types above.
 * Any array class of the above types. Example `File[]`, `int[]` etc.  
 * Collection subinterfaces:
   * `BlockingDeque<E>`, `BlockingQueue<E>`, `Collection<E>`, `List<E>`, `Set<E>`, `SortedSet<E>`, `NavigableSet<E>`, `Deque<E>`, `Queue<E>`.
