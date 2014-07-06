@@ -2,7 +2,7 @@
 
 [`This User Guide is under construction...`]
 
-This library parses a simple string (as read form a properties file, system property, JVM argument etc) into a java type. The type can be either generic (e.g. `Collection<E>`, `Map<K,V>` etc), non-generic (e.g. `File`, `Integer`, `Enum` etc) or your custom made classes.
+This library parses a simple string (as read form a properties file, system property, JVM argument etc) into a java type. The type can be either generic (e.g. `Collection<E>`, `Map<K,V>` etc), non-generic (e.g. `File`, `Integer`, `Enum` etc) or your own custom made classes.
  
 Typically a type-parser is used together with reflection to find out the java type in runtime with one of these methods:   
 * `java.lang.reflect.Method.getGenericParameterTypes()` 
@@ -31,50 +31,18 @@ and then convert the simple string to that type.
 * `java.lang.Enum<?>` (Actually any Enum type)
 * Any class T that contains a static factory method with the following signature `T.valueOf(E)` and returns T,  where `E` is any of the above supported types.   
 * Any class T that contains a single argument constructor where its argument is of any of the above supported types.   
-* Any array class of the above types. Example `File[]`, `int[]` etc.  
   
-
-### Supported Collection/Map interfaces/classes:
-Where the type arguments E, K and V are any of the above supported types.
-* `java.util.concurrent.BlockingDeque<E>`
-* `java.util.concurrent.BlockingQueue<E>`
-* `java.util.Collection<E>` 
-* `java.util.List<E>` 
-* `java.util.Set<E>` 
-* `java.util.SortedSet<E>` 
-* `java.util.NavigableSet<E>` 
-* `java.util.Deque<E>`
-* `java.util.Queue<E>`
-* `java.util.concurrent.ConcurrentLinkedQueue<E>`
-* `java.util.concurrent.ConcurrentSkipListSet<E>`
-* `java.util.concurrent.CopyOnWriteArrayList<E>`
-* `java.util.concurrent.CopyOnWriteArraySet<E>`
-* `java.util.concurrent.LinkedBlockingDeque<E>`
-* `java.util.concurrent.LinkedBlockingQueue<E>`
-* `java.util.concurrent.PriorityBlockingQueue<E>`
-* `java.util.ArrayDeque<E>` 
-* `java.util.ArrayList<E>` 
-* `java.util.HashSet<E>` 
-* `java.util.LinkedHashSet<E>` 
-* `java.util.LinkedList<E>` 
-* `java.util.PriorityQueue<E>` 
-* `java.util.Stack<E>` 
-* `java.util.TreeSet<E>` 
-* `java.util.Vector<E>` 
-* `java.util.EnumSet<E>` 
-* `java.util.concurrent.ConcurrentMap<E>`
-* `java.util.concurrent.ConcurrentNavigableMap<E>`
-* `java.util.Map<K,V>` 
-* `java.util.NavigableMap<K,V>` 
-* `java.util.SortedMap<K,V>` 
-* `java.util.concurrent.ConcurrentHashMap<E>`
-* `java.util.concurrent.ConcurrentSkipListMap<E>`
-* `java.util.HashMap<K,V>` 
-* `java.util.LinkedHashMap<K,V>` 
-* `java.util.WeakHashMap<K,V>` 
-* `java.util.IdentityHashMap<K,V>` 
-* `java.util.Hashtable<K,V>` 
-* `java.util.TreeMap<K,V>` 
+### Supported Collection/Map/Array types:
+Where the type arguments E, K and V below are any of the supported types above.
+* Any array class of the above types. Example `File[]`, `int[]` etc.  
+* Collection subinterfaces:
+  * `BlockingDeque<E>`, `BlockingQueue<E>`, `Collection<E>`, `List<E>`, `Set<E>`, `SortedSet<E>`, `NavigableSet<E>`, `Deque<E>`, `Queue<E>`.
+* Collection classes:
+  * `ConcurrentLinkedQueue<E>`, `ConcurrentSkipListSet<E>`, `CopyOnWriteArrayList<E>`, `CopyOnWriteArraySet<E>`, `LinkedBlockingDeque<E>`, `LinkedBlockingQueue<E>`, `PriorityBlockingQueue<E>`, `ArrayDeque<E>`, `ArrayList<E>`, `HashSet<E>`, `LinkedHashSet<E>`, `LinkedList<E>`, `PriorityQueue<E>`, `Stack<E>`, `TreeSet<E>`, `Vector<E>`, `EnumSet<E>`.
+* Map subinterfaces:
+  * `ConcurrentMap<K,V>`, `ConcurrentNavigableMap<K,V>`, `Map<K,V>`, `NavigableMap<K,V>`, `SortedMap<K,V>`, 
+* Map classes:
+  * `ConcurrentHashMap<K,V>`, `ConcurrentSkipListMap<K,V>`, `HashMap<K,V>`, `LinkedHashMap<K,V>`, `WeakHashMap<K,V>`, `IdentityHashMap<K,V>`, `Hashtable<K,V>`, `TreeMap<K,V>`.
 
 ## Quick Guide
 ```java
