@@ -97,7 +97,7 @@ Available in the Sonatype [Central Repository](http://central.sonatype.org/)
 <dependency>
   <groupId>com.github.drapostolos</groupId>
   <artifactId>type-parser</artifactId>
-  <version>0.3.0</version>
+  <version>0.4.0</version>
 </dependency>
 ```
 
@@ -306,9 +306,7 @@ public interface InputPreprocessor {
 ```
 
 The `prepare(String, InputPreprocessorHelper)` method accepts the input string
-and returns a modified (pre processed) version of that string. NOTE that returning a `null` object from the `prepare(...)` method has special meaning: 
-* if the `prepare(...)` method returns null for a `java.util.Collection<E>` target types (such as List, Set, Map etc.) an empty collection is returned when calling `TypeParser.parse*(input, targetType)`.
-* if the `prepare(...)` method returns null for supported target types other than above a `null` object is returned when calling `TypeParser.parse*(input, targetType)`.
+and returns a modified (pre processed) version of that string. NOTE that returning a `null` object from the `prepare(...)` method is not supported. 
 
 See [javadoc](http://www.labelscans.com/javadoc/type-parser/latest/apidocs/index.html?com/github/drapostolos/typeparser/InputPreprocessor.html) for the `InputPreprocessor` interface for its full contract.
 
@@ -319,12 +317,7 @@ In below example we strip off any trailing curly brackets appearing in the input
         @Override
         public String prepare(String input, InputPreprocessorHelper helper) {
             // replaces first '{' and last '}' with "" (empty string)
-            String result = input.replaceAll("^\\{", "").replaceAll("\\}$", "");
-
-            if (result.trim().equalsIgnoreCase("null")) {
-                return null;
-            }
-            return result;
+            return = input.replaceAll("^\\{", "").replaceAll("\\}$", "");
         }
     }
 ```
