@@ -102,6 +102,14 @@ Available in the Sonatype [Central Repository](http://central.sonatype.org/)
 ```
 
 ### Changes
+**Version v0.4.0** 
+* New features, enhancements:
+   * Introduced `NullStringStrategy` interface according to #21.
+   * [NBC] Changed contract for `InputPreprocessor` interface, in favor of `NullStringStrategy` above.  
+      (the actual contract change is: prepare(...) method does not support returning null objects any more).
+* Bugfixes: 
+    * None... 
+
 **Version v0.3.0**
 * New features, enhancements:
     * Introduced `DynamicParser` interface, which gives clients a way to decide in runtime if a String can be parsed to any given type.
