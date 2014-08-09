@@ -97,7 +97,7 @@ Available in the Sonatype [Central Repository](http://central.sonatype.org/)
 <dependency>
   <groupId>com.github.drapostolos</groupId>
   <artifactId>type-parser</artifactId>
-  <version>0.4.0</version>
+  <version>0.5.0</version>
 </dependency>
 ```
 
