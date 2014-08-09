@@ -102,13 +102,21 @@ Available in the Sonatype [Central Repository](http://central.sonatype.org/)
 ```
 
 ### Changes
+**Version v0.5.0**
+* New features, enhancements:  
+    * Add support for java.lang.Number type. Issue #24.
+    * internal optimizations/refactorings
+* Bugfixes: 
+    * Fixed issue #25 (Not possible to create type with `valueOf(Enum)` factory method)
+    * Fixed issue #26 (Not possible to create type with constructor taking Enum argument)
+
 **Version v0.4.0** 
 * New features, enhancements:
    * Introduced `NullStringStrategy` interface according to #21.
    * [NBC] Changed contract for `InputPreprocessor` interface, in favor of `NullStringStrategy` above.  
       (the actual contract change is: prepare(...) method does not support returning null objects any more).
 * Bugfixes: 
-    * None... 
+    * None. 
 
 **Version v0.3.0**
 * New features, enhancements:
@@ -140,7 +148,7 @@ Available in the Sonatype [Central Repository](http://central.sonatype.org/)
     * Added support for custom made classes with a single argument constructor where the argument can be of any supported type.
     * Added support for custom made classes with a **private** single argument constructor.
 * Bugfixes:
-    * None...
+    * None.
 
 **Version v0.2.0**
 * New features, enhancements:  
