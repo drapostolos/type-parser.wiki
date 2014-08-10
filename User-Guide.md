@@ -62,7 +62,7 @@ and then convert the simple string to that type.
 * Map subinterfaces:
   * `Map<K,V>`, `SortedMap<K,V>`, `ConcurrentMap<K,V>`, `ConcurrentNavigableMap<K,V>`, `NavigableMap<K,V>`, 
 * Map classes:
-  * `ConcurrentHashMap<K,V>`, `ConcurrentSkipListMap<K,V>`, `HashMap<K,V>`, `LinkedHashMap<K,V>`, `WeakHashMap<K,V>`, `IdentityHashMap<K,V>`, `Hashtable<K,V>`, `TreeMap<K,V>`.
+  * `HashMap<K,V>`, `LinkedHashMap<K,V>`, `TreeMap<K,V>`, `ConcurrentHashMap<K,V>`, `ConcurrentSkipListMap<K,V>`, `WeakHashMap<K,V>`, `IdentityHashMap<K,V>`, `Hashtable<K,V>`.
 
 ## Quick Guide
 ```java
@@ -225,8 +225,7 @@ as follow:
 
     }
 ```
-Note! When target type is of generic-type, java does not provide a good way to extract the generic type. 
-However, one (only?) way of doing it is with sub-classing. You need to subclass `GenericType<T>` 
+Note! When target type is of generic-type, java does not provide a good way to extract the generic type information. However, one way (the only?) of doing it is with sub-classing. You need to subclass `GenericType<T>` 
 and provide the generic type arguments as follow:
 ```java
         Class<?> longClass = parser.parse("java.lang.Long", new GenericType<Class<?>>() {});
@@ -242,8 +241,13 @@ Note the ending `{}` since we are creating an anonymous subclass of `GenericType
 Note also in above examples when parsing a string to one of the `java.util.Collection<E>` types (or   `java.util.Map<K,V>`) the input string is by default split with a comma `,` (the default behavior can be changed with a `SplitStrategy` as described below). 
 
 ### Parse a string to a type known only in runtime
-The typically usage of this library is to call a method with reflection, where the parameter values are fetch from some source (.properties file, JVM arguments, xml file etc.) and the parameter types are read from the method signature with reflection. 
- 
+The typically usage of this library is to read a string from some source (.properties file, JVM arguments, xml file etc.), find out the java type during runtime (using reflection), and then convert the string to that java type using the following method:
+
+```java
+TypeParser.parseType(String, java.lang.reflect.Type) 
+```
+
+The below example creates an instance of a class and calls the two methods on it, where the method arguments passed to the methods are fetched from a .properties file and converted to expected type. 
 
 Consider the following class containing two methods, which takes two arguments respectively,
 ```java
@@ -312,21 +316,24 @@ invoke: m1([1, 2, 3, 4], C:\temp),
 ```
  
  
-## Construct a TypeParser
+## Construct a TypeParser instance
 This is the way to construct a `TypeParser` with default settings:
 ```java
 TypeParser parser = TypeParser.newBuilder().build();
 ```
 
-The `TypeParser` has a few configuration options, where some of those options are set like this:
+The `TypeParser` has a few optional configuration options, where some of those options are set like this:
 ```java
     public static void main(String[] args) {
 
         TypeParser parser = TypeParser.newBuilder()
                 .setInputPreprocessor(InputPreprocessor)
                 .registerParser(Class<?>, Parser)
-                .setSplitStrategy(SplitStrategy)
+                .registerParser(GenericType, Parser)
+                .registerDynamicParser(DynamicParser)
                 .setKeyValueSplitStrategy(SplitStrategy)
+                .setNullStringStrategy(NullStringStrategy)
+                .setSplitStrategy(SplitStrategy)
                 .unregisterParser(Class<?>)
                 .build();
     }
@@ -345,7 +352,7 @@ public interface InputPreprocessor {
 The `prepare(String, InputPreprocessorHelper)` method accepts the input string
 and returns a modified (pre processed) version of that string. NOTE that returning a `null` object from the `prepare(...)` method is not supported. 
 
-See [javadoc](http://www.labelscans.com/javadoc/type-parser/latest/apidocs/index.html?com/github/drapostolos/typeparser/InputPreprocessor.html) for the `InputPreprocessor` interface for its full contract.
+See `InputPreprocessor` [javadoc](http://www.labelscans.com/javadoc/type-parser/latest/apidocs/index.html?com/github/drapostolos/typeparser/InputPreprocessor.html) for its full contract.
 
 In below example we strip off any trailing curly brackets appearing in the input string.
 
@@ -361,34 +368,25 @@ In below example we strip off any trailing curly brackets appearing in the input
 
 ```java
     public static void main(String[] args) {
-
         TypeParser parser = TypeParser.newBuilder()
                 .setInputPreprocessor(new MyInputPreprocessor())
                 .build();
 
         List<String> intList = parser.parse("{1,2,3}", new GenericType<List<String>>() {});
         System.out.println("intList: " + intList);
-
-        List<String> emptyList = parser.parse("null", new GenericType<List<String>>() {});
-        System.out.println("size: " + emptyList.size());
-
-        File f = parser.parse("null", File.class);
-        System.out.println("is file null? " + (f == null));
     }
 ```
 
 Console output is
 ```
 intList: [1, 2, 3]
-size: 0
-is file null? true
 ```
 
 Have a look at the [javadoc](http://www.labelscans.com/javadoc/type-parser/latest/apidocs/com/github/drapostolos/typeparser/InputPreprocessorHelper.html) for `InputPreprocessorHelper` for helper functionality useful when pre processing the input string.
 
 
 ### Register your own Parser
-If you want to parse a string to a type not currently supported by the `TypeParser` (Could be your own custum class), then you can register a `Parser` for that type, by implementing this interface: 
+If you want to parse a string to a type not supported by the `TypeParser` (Can be a type from another library you don't have control over, or it could be your own custom class), then you can register a `Parser` for that type, by implementing this interface: 
 
 ```java
 public interface Parser<T> {
@@ -397,6 +395,19 @@ public interface Parser<T> {
 ```
 
 and registering it like this:
+```java
+        TypeParser parser = TypeParser.newBuilder()
+                .registerParser(ThatType.class, new Parser<ThatType>() {
+                    @Override
+                    public ThatType parse(String input, ParserHelper helper) {
+                        // Construct an instance of `ThatType` based on input String.
+                        return ThatType.getInstance(input);
+                    }
+                })
+                .build();
+
+        parser.parse("some string to", ThatType.class);
+```
 
 
 
