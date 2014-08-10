@@ -1,6 +1,6 @@
 [`This User Guide is under construction...`] 
 
-** Table Of content **
+**Table Of content**
 * [Supported types and primitives](https://github.com/drapostolos/type-parser/wiki/User-Guide#supported-types-and-primitives)
 * [Supported Array/Collection/Map types](https://github.com/drapostolos/type-parser/wiki/User-Guide#supported-arraycollectionmap-types)
 * [Quick Guide](https://github.com/drapostolos/type-parser/wiki/User-Guide#quick-guide)
