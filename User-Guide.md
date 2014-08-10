@@ -1,5 +1,3 @@
-# Type Parser Library
-
 [`This User Guide is under construction...`]
 ** Table Of content **
 * [Supported types and primitives](https://github.com/drapostolos/type-parser/wiki/User-Guide#supported-types-and-primitives)
@@ -20,6 +18,7 @@
     * [Construct a TypeParser instance](https://github.com/drapostolos/type-parser/wiki/User-Guide#construct-a-typeparser)
     * [Preprocess the input string](https://github.com/drapostolos/type-parser/wiki/User-Guide#preprocess-the-input-string)
 
+# Type Parser Library
 
 This library parses a simple string (as read form a properties file, xml file, system property, JVM argument etc) into a java type. The type can be either generic (e.g. `Collection<E>`, `Map<K,V>` etc), non-generic (e.g. `File`, `Integer`, `Enum`, `int[]` etc) or your own custom made classes.
  
