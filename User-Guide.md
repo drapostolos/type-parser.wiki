@@ -381,7 +381,7 @@ Have a look at the [javadoc](http://www.labelscans.com/javadoc/type-parser/lates
 
 
 ### Register your own Parser
-If you want to parse a string to a type not supported by the `TypeParser` (Can be a type from another library you don't have control over, or it could be your own custom class), then you can register a `Parser` for that type, by implementing this interface: 
+If you want to parse a string to a specific type not supported by the `TypeParser` (Can be a type from another library you don't have control over, or it could be your own custom class etc.), then you can register a `Parser` implementation for that type, by implementing this interface: 
 
 ```java
 public interface Parser<T> {
@@ -406,18 +406,19 @@ and registering it like this:
 
 
 ### Alternatives to creating a Parser
-There is an alternative way of parsing strings to a type (than creating your own `Parser`for it). Note! This requires you are in control of the type(i.e you can modify it). Do one of the following:
+There is an alternative way of parsing strings to a type (than creating your own `Parser`for it). Note! This requires you are in control of the type (i.e you can modify it). Do one of the following:
 * add a static factory method named `valueOf(String)` 
 * add a single argument constructor taking a string. 
 
-Note1! The `valueOf(String)` method and the single argument constructor can be either `public` or `private`.  
-Note2! The argument doesn't necessary needs to be a `String`, it can be of any type as long the `TypeParser` knows how to parse it.  
-Note3! If a class has both a `valueOf(...)' method and a single argument constructor, the `valueOf(...)` will be called.
+**Note1!** The `valueOf(String)` method and the single argument constructor can be either `public` or `private`.  
+**Note2!** The argument doesn't necessary needs to be a `String`, it can be of any type as long the `TypeParser` knows how to parse it.  
+**Note3!** If a class has both a `valueOf(...)' method and a single argument constructor, the `valueOf(...)` method will be called.  
+
 
 ```java
     public static class TypeA {
         private static TypeA valueOf(String input) {
-            // ignoring input for the sake of this example.
+            // ignoring the input for the sake of this example.
             return new TypeA();
         }
     }
@@ -438,11 +439,21 @@ Note3! If a class has both a `valueOf(...)' method and a single argument constru
     }
 ```
 
-### DynamicParser
-User guide is Comming...
+### Register your own DynamicParser
+Unlike a `Parser` implementation (which is statically associated to a specific type), a `DynamicParser` implementation is not tied to a specific type. A `DynamicParser` implementation decides in runtime whether it can parse a string to a given type or not. The `DynamicParser.parse(..., ...)` method should either return the  expected object, or the constant `DynamicParser.TRY_NEXT`. Multiple `DynamicParser` can be registered and the `TypeParser` will call them one by one (in the registered order, i.e. first one registered is the first one called) until the first one found not returning `DynamicParser.TRY_NEXT`.  
 
-### Register your own Parser for generic classes
-User guide is Comming...
+Here is the interface:  
+
+```java
+public interface DynamicParser extends Parser<Object> {
+    public static final Object TRY_NEXT = new Object();
+    Object parse(String input, ParserHelper helper);
+}
+```
+see [javadoc](http://www.labelscans.com/javadoc/type-parser/latest/apidocs/com/github/drapostolos/typeparser/DynamicParser.html) for its complete contract.
+
+...example coming...
+
 
 ### Set your own split strategy
 User guide is Comming...
