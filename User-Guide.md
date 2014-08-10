@@ -201,6 +201,30 @@ Available in the Sonatype [Central Repository](http://central.sonatype.org/)
 
 # Usage Examples
 
+### Construct a TypeParser instance
+This is the way to construct a `TypeParser` with default settings:
+```java
+TypeParser parser = TypeParser.newBuilder().build();
+```
+
+The `TypeParser` has a few optional configuration options that can be set as follow:
+```java
+    public static void main(String[] args) {
+
+        TypeParser parser = TypeParser.newBuilder()
+                .setInputPreprocessor(InputPreprocessor)
+                .registerParser(Class<?>, Parser)
+                .registerParser(GenericType, Parser)
+                .registerDynamicParser(DynamicParser)
+                .setKeyValueSplitStrategy(SplitStrategy)
+                .setNullStringStrategy(NullStringStrategy)
+                .setSplitStrategy(SplitStrategy)
+                .unregisterParser(Class<?>)
+                .build();
+    }
+```
+For additional configuration possibilities have a look at the [javadoc] (http://www.labelscans.com/javadoc/type-parser/latest/apidocs/index.html?com/github/drapostolos/typeparser/TypeParserBuilder.html) for the `TypeParserBuilder` class.
+ 
 ### Parse a string to a type known at compile time
 When target type is known at compile time, use either one of these two methods:  
 `TypeParser.parse(String, Class<T>)`  
@@ -233,12 +257,9 @@ and provide the generic type arguments as follow:
         List<Integer> integers = parser.parse("1,2,3,4,5", new GenericType<List<Integer>>() {});
         Set<File> files = parser.parse("C:\\some\\path1, C:\\some\\path2", new GenericType<Set<File>>() {});
 
-        // NOTE parsing the string "null" will result in an empty collection
-        List<Integer> integers = parser.parse("null", new GenericType<List<Integer>>() {});
-
 ```
 Note the ending `{}` since we are creating an anonymous subclass of `GenericType<T>` in above example. 
-Note also in above examples when parsing a string to one of the `java.util.Collection<E>` types (or   `java.util.Map<K,V>`) the input string is by default split with a comma `,` (the default behavior can be changed with a `SplitStrategy` as described below). 
+Note also in above examples when parsing a string to one of the `java.util.Collection<E>` types (or   `java.util.Map<K,V>`) the input string is by default split with a comma `,` (the default behavior can be changed with a `SplitStrategy` as described further below). 
 
 ### Parse a string to a type known only in runtime
 The typically usage of this library is to read a string from some source (.properties file, JVM arguments, xml file etc.), find out the java type during runtime (using reflection), and then convert the string to that java type using the following method:
@@ -247,7 +268,7 @@ The typically usage of this library is to read a string from some source (.prope
 TypeParser.parseType(String, java.lang.reflect.Type) 
 ```
 
-The below example creates an instance of a class and calls the two methods on it, where the method arguments passed to the methods are fetched from a .properties file and converted to expected type. 
+The below example creates an instance of a class and calls the two methods on it, but before calling the two method the parameters passed to the methods are fetched from a .properties file and converted to expected type. 
 
 Consider the following class containing two methods, which takes two arguments respectively,
 ```java
@@ -314,32 +335,6 @@ Console output is
 invoke: m2(THAT, class java.lang.Long),
 invoke: m1([1, 2, 3, 4], C:\temp),
 ```
- 
- 
-## Construct a TypeParser instance
-This is the way to construct a `TypeParser` with default settings:
-```java
-TypeParser parser = TypeParser.newBuilder().build();
-```
-
-The `TypeParser` has a few optional configuration options, where some of those options are set like this:
-```java
-    public static void main(String[] args) {
-
-        TypeParser parser = TypeParser.newBuilder()
-                .setInputPreprocessor(InputPreprocessor)
-                .registerParser(Class<?>, Parser)
-                .registerParser(GenericType, Parser)
-                .registerDynamicParser(DynamicParser)
-                .setKeyValueSplitStrategy(SplitStrategy)
-                .setNullStringStrategy(NullStringStrategy)
-                .setSplitStrategy(SplitStrategy)
-                .unregisterParser(Class<?>)
-                .build();
-    }
-```
-For additional configuration possibilities have a look at the [javadoc] (http://www.labelscans.com/javadoc/type-parser/latest/apidocs/index.html?com/github/drapostolos/typeparser/TypeParserBuilder.html) for the `TypeParserBuilder` class.
- 
  
 ### Preprocess the input string
 A `TypeParser` can be configured to pre process the input string in a customized way, by implementing this interface 
@@ -410,11 +405,39 @@ and registering it like this:
 ```
 
 
+### Alternatives to creating a Parser
+There is an alternative way of parsing strings to a type (than creating your own `Parser`for it). Note! This requires you are in control of the type(i.e you can modify it). Do one of the following:
+* add a static factory method named `valueOf(String)` 
+* add a single argument constructor taking a string. 
+Note1! The `valueOf(String)` method and the single argument constructor can be either `public` or `private`. 
+Note2! The argument doesn't necessary needs to be a `String`, it can be of any type as long the `TypeParser` knows how to parse it.
+Note3! If a class has both a `valueOf(...)' method and a single argument constructor, the `valueOf(...)` will be called.
 
-### Alternatively Implement a static factory method
-User guide is Comming...
+```java
+    public static class TypeA {
+        private static TypeA valueOf(String input) {
+            // ignoring input for the sake of this example.
+            return new TypeA();
+        }
+    }
 
-### Register your own Parser for all subclasses of a specific class
+    public static class TypeB {
+        private final Long value;
+        // automatically converts to Long
+        public TypeB(Long l) {
+            value = l;
+        }
+    }
+
+    public static void main(String[] args) {
+        TypeParser parser = TypeParser.newBuilder().build();
+
+        parser.parse("some string", TypeA.class);
+        parser.parse("34", TypeB.class);
+    }
+```
+
+### DynamicParser
 User guide is Comming...
 
 ### Register your own Parser for generic classes
