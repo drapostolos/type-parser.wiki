@@ -410,8 +410,8 @@ There is an alternative way of parsing strings to a type (than creating your own
 * add a static factory method named `valueOf(String)` 
 * add a single argument constructor taking a string. 
 
-Note1! The `valueOf(String)` method and the single argument constructor can be either `public` or `private`. 
-Note2! The argument doesn't necessary needs to be a `String`, it can be of any type as long the `TypeParser` knows how to parse it. 
+Note1! The `valueOf(String)` method and the single argument constructor can be either `public` or `private`.  
+Note2! The argument doesn't necessary needs to be a `String`, it can be of any type as long the `TypeParser` knows how to parse it.  
 Note3! If a class has both a `valueOf(...)' method and a single argument constructor, the `valueOf(...)` will be called.
 
 ```java
