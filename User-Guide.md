@@ -1,12 +1,13 @@
 [`This User Guide is under construction...`] 
 
 **Table Of Content**
-* [Supported types and primitives](https://github.com/drapostolos/type-parser/wiki/User-Guide#supported-types-and-primitives)
-* [Supported Array/Collection/Map types](https://github.com/drapostolos/type-parser/wiki/User-Guide#supported-arraycollectionmap-types)
-* [Quick Guide](https://github.com/drapostolos/type-parser/wiki/User-Guide#quick-guide)
-* [API-DOCS](https://github.com/drapostolos/type-parser/wiki/User-Guide#api-docs)
-* [You got Questions/Feedback/Requests/contributions?](https://github.com/drapostolos/type-parser/wiki/User-Guide#you-got-questionsfeedbackrequestscontributions)
-* [Maven artifact](https://github.com/drapostolos/type-parser/wiki/User-Guide#maven-artifact)
+* [Type Parser Library](https://github.com/drapostolos/type-parser/wiki/User-Guide#type-parser-library)
+    * [Supported types and primitives](https://github.com/drapostolos/type-parser/wiki/User-Guide#supported-types-and-primitives)
+    * [Supported Array/Collection/Map types](https://github.com/drapostolos/type-parser/wiki/User-Guide#supported-arraycollectionmap-types)
+    * [Quick Guide](https://github.com/drapostolos/type-parser/wiki/User-Guide#quick-guide)
+    * [API-DOCS](https://github.com/drapostolos/type-parser/wiki/User-Guide#api-docs)
+    * [You got Questions/Feedback/Requests/contributions?](https://github.com/drapostolos/type-parser/wiki/User-Guide#you-got-questionsfeedbackrequestscontributions)
+    * [Maven artifact](https://github.com/drapostolos/type-parser/wiki/User-Guide#maven-artifact)
 * [Changes](https://github.com/drapostolos/type-parser/wiki/User-Guide#changes)
     * [Version v0.5.0]()
     * [Version v0.4.0]()
