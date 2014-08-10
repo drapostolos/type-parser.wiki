@@ -1,6 +1,25 @@
 # Type Parser Library
 
 [`This User Guide is under construction...`]
+** Table Of content **
+* [Supported types and primitives](https://github.com/drapostolos/type-parser/wiki/User-Guide#supported-types-and-primitives)
+* [Supported Array/Collection/Map types](https://github.com/drapostolos/type-parser/wiki/User-Guide#supported-arraycollectionmap-types)
+* [Quick Guide](https://github.com/drapostolos/type-parser/wiki/User-Guide#quick-guide)
+* [API-DOCS](https://github.com/drapostolos/type-parser/wiki/User-Guide#api-docs)
+* [You got Questions/Feedback/Requests/contributions?](https://github.com/drapostolos/type-parser/wiki/User-Guide#you-got-questionsfeedbackrequestscontributions)
+* [Maven artifact](https://github.com/drapostolos/type-parser/wiki/User-Guide#maven-artifact)
+* [Changes](https://github.com/drapostolos/type-parser/wiki/User-Guide#changes)
+    * [Version v0.5.0]()
+    * [Version v0.4.0]()
+    * [Version v0.3.0]()
+    * [Version v0.2.0]()
+    * [Version v0.1.0]()
+* [Usage Examples](https://github.com/drapostolos/type-parser/wiki/User-Guide#usage-examples)
+    * [Parse a string to a type](https://github.com/drapostolos/type-parser/wiki/User-Guide#parse-a-string-to-a-type)
+    * [Parse a string to a type known only in runtime](https://github.com/drapostolos/type-parser/wiki/User-Guide#parse-a-string-to-a-type-known-only-in-runtime)
+    * [Construct a TypeParser instance](https://github.com/drapostolos/type-parser/wiki/User-Guide#construct-a-typeparser)
+    * [Preprocess the input string](https://github.com/drapostolos/type-parser/wiki/User-Guide#preprocess-the-input-string)
+
 
 This library parses a simple string (as read form a properties file, xml file, system property, JVM argument etc) into a java type. The type can be either generic (e.g. `Collection<E>`, `Map<K,V>` etc), non-generic (e.g. `File`, `Integer`, `Enum`, `int[]` etc) or your own custom made classes.
  
