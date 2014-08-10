@@ -28,8 +28,9 @@ and then convert the simple string to that type.
 * `java.lang.String` (obviously)
 * `java.lang.Class<?>`
 * `java.lang.Enum<?>` (Actually any Enum type)
-* Any class `T` that contains a static factory method with the following signature `T.valueOf(E)` and returns `T`,  where `E` is any of the above supported types.   
-* Any class `T` that contains a single argument constructor where its argument is of any of the above supported types.   
+* `java.lang.Number`
+* Any class `T` that contains a static factory method with the following signature `T.valueOf(E)` and returns `T`,  where `E` is any supported type.   
+* Any class `T` that contains a single argument constructor where its argument is of any supported type.   
   
 ### Supported Array/Collection/Map types:
 (The type arguments `E`, `K` and `V` below are any of the supported types above)
@@ -200,7 +201,7 @@ as follow:
         SomeEnum someEnum = parser.parse("THAT", SomeEnum.class);
 
         // NOTE parsing the string "null" will result in a null object for non-collection types
-        Integer i = parser.parse("1", Integer.class);
+        Integer i = parser.parse("null", Integer.class); // returns null object.
 
     }
 ```
