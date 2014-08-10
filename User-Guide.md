@@ -52,15 +52,15 @@ and then convert the simple string to that type.
 * Any class `T` that contains a static factory method with the following signature `T.valueOf(E)` and returns `T`,  where `E` is any supported type.   
 * Any class `T` that contains a single argument constructor where its argument is of any supported type.   
   
-### Supported Array/Collection/Map types:
+### Supported Array and Generic types:
 (The type arguments `E`, `K` and `V` below are any of the supported types above)
 * Any array class of the above types. Example `File[]`, `int[]` etc.  
 * Collection subinterfaces:
-  * `BlockingDeque<E>`, `BlockingQueue<E>`, `Collection<E>`, `List<E>`, `Set<E>`, `SortedSet<E>`, `NavigableSet<E>`, `Deque<E>`, `Queue<E>`.
+  * `Collection<E>`, `List<E>`, `Set<E>`, `SortedSet<E>`, `NavigableSet<E>`, `BlockingDeque<E>`, `BlockingQueue<E>`, `Deque<E>`, `Queue<E>`.
 * Collection classes:
-  * `ConcurrentLinkedQueue<E>`, `ConcurrentSkipListSet<E>`, `CopyOnWriteArrayList<E>`, `CopyOnWriteArraySet<E>`, `LinkedBlockingDeque<E>`, `LinkedBlockingQueue<E>`, `PriorityBlockingQueue<E>`, `ArrayDeque<E>`, `ArrayList<E>`, `HashSet<E>`, `LinkedHashSet<E>`, `LinkedList<E>`, `PriorityQueue<E>`, `Stack<E>`, `TreeSet<E>`, `Vector<E>`, `EnumSet<E>`.
+  * `ArrayList<E>`, `HashSet<E>`, `LinkedHashSet<E>`, `LinkedList<E>`, , `TreeSet<E>`, `EnumSet<E>`, `ConcurrentLinkedQueue<E>`, `ConcurrentSkipListSet<E>`, `CopyOnWriteArrayList<E>`, `CopyOnWriteArraySet<E>`, `LinkedBlockingDeque<E>`, `LinkedBlockingQueue<E>`, `PriorityBlockingQueue<E>`, `ArrayDeque<E>`, `PriorityQueue<E>`, `Stack<E>`, `Vector<E>`.
 * Map subinterfaces:
-  * `ConcurrentMap<K,V>`, `ConcurrentNavigableMap<K,V>`, `Map<K,V>`, `NavigableMap<K,V>`, `SortedMap<K,V>`, 
+  * `Map<K,V>`, `SortedMap<K,V>`, `ConcurrentMap<K,V>`, `ConcurrentNavigableMap<K,V>`, `NavigableMap<K,V>`, 
 * Map classes:
   * `ConcurrentHashMap<K,V>`, `ConcurrentSkipListMap<K,V>`, `HashMap<K,V>`, `LinkedHashMap<K,V>`, `WeakHashMap<K,V>`, `IdentityHashMap<K,V>`, `Hashtable<K,V>`, `TreeMap<K,V>`.
 
@@ -122,7 +122,7 @@ Available in the Sonatype [Central Repository](http://central.sonatype.org/)
 </dependency>
 ```
 
-### Changes
+# Changes
 **Version v0.5.0**
 * New features, enhancements:  
     * Add support for java.lang.Number type. Issue #24.
@@ -201,7 +201,7 @@ Available in the Sonatype [Central Repository](http://central.sonatype.org/)
 
 # Usage Examples
 
-### Parse a string to a type
+### Parse a string to a type known at compile time
 When target type is known at compile time, use either one of these two methods:  
 `TypeParser.parse(String, Class<T>)`  
 `TypeParser.parse(String, GenericType<T>)`  
