@@ -217,6 +217,7 @@ The `TypeParser` has a few optional configuration options that can be set as fol
                 .setNullStringStrategy(NullStringStrategy)
                 .setSplitStrategy(SplitStrategy)
                 .unregisterParser(Class<?>)
+                .enablePropertyEditor()
                 .build();
     }
 ```
