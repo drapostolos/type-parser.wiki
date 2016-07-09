@@ -9,6 +9,7 @@
     * [You got Questions/Feedback/Requests/contributions?](https://github.com/drapostolos/type-parser/wiki/User-Guide#you-got-questionsfeedbackrequestscontributions)
     * [Maven artifact](https://github.com/drapostolos/type-parser/wiki/User-Guide#maven-artifact)
 * [Changes](https://github.com/drapostolos/type-parser/wiki/User-Guide#changes)
+    * [Version v0.6.0]()
     * [Version v0.5.0]()
     * [Version v0.4.0]()
     * [Version v0.3.0]()
@@ -49,8 +50,9 @@ and then convert the simple string to that type.
 * `java.lang.Class<?>`
 * `java.lang.Enum<?>` (Actually any Enum type)
 * `java.lang.Number`
-* Any class `T` that contains a static factory method with the following signature `T.valueOf(E)` and returns `T`,  where `E` is any supported type.   
+* Any class `T` that contains a single argument static factory method that returns an instance of it self, where the argument is any supported type. Example: `T.anyName(Long) : T`
 * Any class `T` that contains a single argument constructor where its argument is of any supported type.   
+* Any type resolved by a `java.beans.PropertyEditor` registered in `java.beans.PropertyEditorManager` (Note this feature is disabled by default. )
   
 ### Supported Array and Generic types:
 (The type arguments `E`, `K` and `V` below are any of the supported types above)
@@ -109,21 +111,37 @@ and then convert the simple string to that type.
 ### API-DOCS
 Latest javadoc is [here] (http://www.labelscans.com/javadoc/type-parser/latest/apidocs/).
 
-### You got Questions/Feedback/Requests/contributions?
+### You got Questions/Feedback/Requests/contributions, or just need help?
 Please create a "new issue" in the issue tracker [here at github](https://github.com/drapostolos/type-parser/issues), for any communication. 
 
 ### Maven artifact
 Available in the Sonatype [Central Repository](http://central.sonatype.org/)
+
+Maven
 ```xml
 <dependency>
   <groupId>com.github.drapostolos</groupId>
   <artifactId>type-parser</artifactId>
-  <version>0.5.0</version>
+  <version>0.6.0</version>
 </dependency>
 ```
 
+Gradle
+```
+compile 'com.github.drapostolos:type-parser:0.6.0'
+```
+
 # Changes
-**Version v0.5.0**
+[**Version v0.6.0**](https://github.com/drapostolos/type-parser/releases/tag/type-parser-0.6.0)
+* New features, enhancements:  
+    * add single argument static factory method support, regardless of method name. #29 
+    * Added optional support for PropertyEditor #30
+    * Internal refactorings/code improvements. #30
+        * This change contains a potential (minor) breaking change.
+          Internally, client registered `DynamicParser`'s are now executed after type lookup for regular `Parser`'s. In other 
+          words, if a Parser matching a given type exists it will be used and no `DynamicParser`'s will be called.
+
+[**Version v0.5.0**](https://github.com/drapostolos/type-parser/releases/tag/type-parser-0.5.0)
 * New features, enhancements:  
     * Add support for java.lang.Number type. Issue #24.
     * internal optimizations/refactorings
@@ -131,7 +149,7 @@ Available in the Sonatype [Central Repository](http://central.sonatype.org/)
     * Fixed issue #25 (Not possible to create type with `valueOf(Enum)` factory method)
     * Fixed issue #26 (Not possible to create type with constructor taking Enum argument)
 
-**Version v0.4.0** 
+[**Version v0.4.0**](https://github.com/drapostolos/type-parser/releases/tag/type-parser-0.4.0)
 * New features, enhancements:
    * Introduced `NullStringStrategy` interface according to #21.
    * [NBC] Changed contract for `InputPreprocessor` interface, in favor of `NullStringStrategy` above.  
@@ -139,7 +157,7 @@ Available in the Sonatype [Central Repository](http://central.sonatype.org/)
 * Bugfixes: 
     * None. 
 
-**Version v0.3.0**
+[**Version v0.3.0**](https://github.com/drapostolos/type-parser/releases/tag/type-parser-0.3.0)
 * New features, enhancements:
     * Introduced `DynamicParser` interface, which gives clients a way to decide in runtime if a String can be parsed to any given type.
     * [NBC] Removed method `TypeParserBuilder.registerParserForTypesAssignableTo(Class<?>, Parser<?>)` in favor of `DynamicParser` interface above.
@@ -171,7 +189,7 @@ Available in the Sonatype [Central Repository](http://central.sonatype.org/)
 * Bugfixes:
     * None.
 
-**Version v0.2.0**
+[**Version v0.2.0**](https://github.com/drapostolos/type-parser/releases/tag/type-parser-0.2.0)
 * New features, enhancements:  
     * [NBC] Renamed these classes/interface/methods according to issue [#10](../issues/10)
         * `interface TypeParser` -> `interface Parser`
@@ -193,7 +211,7 @@ Available in the Sonatype [Central Repository](http://central.sonatype.org/)
 * Bugfixes: 
     * It is not possible to parse string to `Class<Long>` [#5](../issues/5)
 
-**Version v0.1.0**
+[**Version v0.1.0**](https://github.com/drapostolos/type-parser/releases/tag/type-parser-0.1.0)
 * New features, enhancements:  
     * Initial first release 
 * Bugfixes: 
