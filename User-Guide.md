@@ -132,7 +132,7 @@ compile 'com.github.drapostolos:type-parser:0.6.0'
 ```
 
 # Changes
-[**Version v0.6.0**](https://github.com/drapostolos/type-parser/releases/tag/type-parser-0.6.0)
+**Version v0.6.0**  ([release](https://github.com/drapostolos/type-parser/releases/tag/type-parser-0.6.0))
 * New features, enhancements:  
     * add single argument static factory method support, regardless of method name. #29 
     * Added optional support for PropertyEditor #30
@@ -141,7 +141,7 @@ compile 'com.github.drapostolos:type-parser:0.6.0'
           Internally, client registered `DynamicParser`'s are now executed after type lookup for regular `Parser`'s. In other 
           words, if a Parser matching a given type exists it will be used and no `DynamicParser`'s will be called.
 
-[**Version v0.5.0**](https://github.com/drapostolos/type-parser/releases/tag/type-parser-0.5.0)
+**Version v0.5.0** ([release](https://github.com/drapostolos/type-parser/releases/tag/type-parser-0.5.0))
 * New features, enhancements:  
     * Add support for java.lang.Number type. Issue #24.
     * internal optimizations/refactorings
@@ -149,7 +149,7 @@ compile 'com.github.drapostolos:type-parser:0.6.0'
     * Fixed issue #25 (Not possible to create type with `valueOf(Enum)` factory method)
     * Fixed issue #26 (Not possible to create type with constructor taking Enum argument)
 
-[**Version v0.4.0**](https://github.com/drapostolos/type-parser/releases/tag/type-parser-0.4.0)
+**Version v0.4.0** ([release](https://github.com/drapostolos/type-parser/releases/tag/type-parser-0.4.0))
 * New features, enhancements:
    * Introduced `NullStringStrategy` interface according to #21.
    * [NBC] Changed contract for `InputPreprocessor` interface, in favor of `NullStringStrategy` above.  
@@ -157,7 +157,7 @@ compile 'com.github.drapostolos:type-parser:0.6.0'
 * Bugfixes: 
     * None. 
 
-[**Version v0.3.0**](https://github.com/drapostolos/type-parser/releases/tag/type-parser-0.3.0)
+**Version v0.3.0** ([release](https://github.com/drapostolos/type-parser/releases/tag/type-parser-0.3.0))
 * New features, enhancements:
     * Introduced `DynamicParser` interface, which gives clients a way to decide in runtime if a String can be parsed to any given type.
     * [NBC] Removed method `TypeParserBuilder.registerParserForTypesAssignableTo(Class<?>, Parser<?>)` in favor of `DynamicParser` interface above.
@@ -189,7 +189,7 @@ compile 'com.github.drapostolos:type-parser:0.6.0'
 * Bugfixes:
     * None.
 
-[**Version v0.2.0**](https://github.com/drapostolos/type-parser/releases/tag/type-parser-0.2.0)
+**Version v0.2.0** ([release](https://github.com/drapostolos/type-parser/releases/tag/type-parser-0.2.0))
 * New features, enhancements:  
     * [NBC] Renamed these classes/interface/methods according to issue [#10](../issues/10)
         * `interface TypeParser` -> `interface Parser`
@@ -211,7 +211,7 @@ compile 'com.github.drapostolos:type-parser:0.6.0'
 * Bugfixes: 
     * It is not possible to parse string to `Class<Long>` [#5](../issues/5)
 
-[**Version v0.1.0**](https://github.com/drapostolos/type-parser/releases/tag/type-parser-0.1.0)
+**Version v0.1.0** ([release](https://github.com/drapostolos/type-parser/releases/tag/type-parser-0.1.0))
 * New features, enhancements:  
     * Initial first release 
 * Bugfixes: 
