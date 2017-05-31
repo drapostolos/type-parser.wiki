@@ -1,5 +1,5 @@
-[`This User Guide is under construction...`] 
-
+[![Build Status](https://travis-ci.org/drapostolos/type-parser.svg?branch=master)](https://travis-ci.org/drapostolos/type-parser)
+[![Coverage Status](https://coveralls.io/repos/drapostolos/type-parser/badge.png)](https://coveralls.io/r/drapostolos/type-parser)
 # Type Parser Library
 
 This library parses a simple string (as read form a properties file, xml file, system property, JVM argument etc) into a java type. The type can be either generic (e.g. `Collection<E>`, `Map<K,V>` etc), non-generic (e.g. `File`, `Integer`, `Enum`, `int[]` etc) or your own custom made classes.
