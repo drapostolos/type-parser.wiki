@@ -7,6 +7,7 @@
     * [You got Questions/Feedback/Requests/contributions?](https://github.com/drapostolos/type-parser/wiki/#you-got-questionsfeedbackrequestscontributions)
     * [Maven artifact](https://github.com/drapostolos/type-parser/wiki/#maven-artifact)
 * [Changes](https://github.com/drapostolos/type-parser/wiki/#changes)
+    * [Version v0.7.0]()
     * [Version v0.6.0]()
     * [Version v0.5.0]()
     * [Version v0.4.0]()
