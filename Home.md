@@ -25,6 +25,7 @@ and then convert the simple string to that type.
 * `java.net.URL`
 * `java.net.URI`
 * `java.io.File`
+* `java.nio.file.Path`
 * `java.lang.String` (obviously)
 * `java.lang.Class<?>`
 * `java.lang.Enum<?>` (Actually any Enum type)
@@ -111,6 +112,12 @@ compile 'com.github.drapostolos:type-parser:0.6.0'
 ```
 
 # Changes
+**Version v0.7.0**  ([release](https://github.com/drapostolos/type-parser/releases/tag/type-parser-0.7.0))
+* New features, enhancements:  
+    * Add support for `java.nio.file.Path`.
+    * Code is now built with Java 8. 
+    * Internal refactorings/code improvements using Java8 features.    
+
 **Version v0.6.0**  ([release](https://github.com/drapostolos/type-parser/releases/tag/type-parser-0.6.0))
 * New features, enhancements:  
     * add single argument static factory method support, regardless of method name. #29 
