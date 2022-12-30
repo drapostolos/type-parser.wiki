@@ -116,7 +116,7 @@ Maven
 
 Gradle
 ```
-compile 'com.github.drapostolos:type-parser:0.8.1'
+implementation 'com.github.drapostolos:type-parser:0.8.1'
 ```
 
 # Changes
