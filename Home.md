@@ -1,8 +1,8 @@
-[![Build Status](https://travis-ci.org/drapostolos/type-parser.svg?branch=master)](https://travis-ci.org/drapostolos/type-parser)
-[![Coverage Status](https://coveralls.io/repos/drapostolos/type-parser/badge.png)](https://coveralls.io/r/drapostolos/type-parser)
+[![drapostolos](https://circleci.com/gh/drapostolos/type-parser.svg?style=shield )](https://app.circleci.com/pipelines/github/drapostolos/type-parser)
+[![codecov](https://codecov.io/github/drapostolos/type-parser/branch/master/graph/badge.svg?token=ZakwLLdB1g)](https://codecov.io/github/drapostolos/type-parser)
 # Type Parser Library
 
-This library parses a simple string (as read form a properties file, xml file, system property, JVM argument etc) into a java type. The type can be either generic (e.g. `Collection<E>`, `Map<K,V>` etc), non-generic (e.g. `File`, `Integer`, `Enum`, `int[]` etc) or your own custom made classes.
+This library parses a simple string (as read form a properties file, environment variable, system property etc) into a java type. The type can be either generic (e.g. `Collection<E>`, `Map<K,V>`, `Optional<E>` etc), non-generic (e.g. `File`, `Integer`, `Enum`, `int[]` etc) or your own custom made classes.
  
 Typically a type-parser is used together with reflection to find out the java type in runtime with one of these methods:   
 * `java.lang.reflect.Method.getGenericParameterTypes()` 
@@ -45,6 +45,8 @@ and then convert the simple string to that type.
   * `Map<K,V>`, `SortedMap<K,V>`, `ConcurrentMap<K,V>`, `ConcurrentNavigableMap<K,V>`, `NavigableMap<K,V>`, 
 * Map classes:
   * `HashMap<K,V>`, `LinkedHashMap<K,V>`, `TreeMap<K,V>`, `ConcurrentHashMap<K,V>`, `ConcurrentSkipListMap<K,V>`, `WeakHashMap<K,V>`, `IdentityHashMap<K,V>`, `Hashtable<K,V>`.
+* `java.util.Optional<E>`
+
 
 ## Quick Guide
 ```java
@@ -75,6 +77,12 @@ and then convert the simple string to that type.
         Map<String, File> mapOfFiles = parser.parse("f1=C:\\temp\\f1.txt,f2=C:\\temp\\f2.txt",
                 new GenericType<Map<String, File>>() {});
 
+        // Parse a string to an Optional<?>
+        Optional<Integer> optionalInteger = parser.parse("1", new GenericType<Optional<Integer>>() {});
+        Optional<Integer> emptyOptional = parser.parse("null", new GenericType<Optional<Integer>>() {});
+        Optional<List<Integer>> optionalList = parser.parse("1,2,3", new GenericType<Optional<List<Integer>>>() {});
+        Optional<List<Integer>> emptyOptionalList = parser.parse("null", new GenericType<Optional<List<Integer>>>() {});
+
         // Find the parameter type in runtime with reflection and convert the input 
         // string to that type.
         Method m = ...; // get Method object for method "m" (see method below)
@@ -102,16 +110,20 @@ Maven
 <dependency>
   <groupId>com.github.drapostolos</groupId>
   <artifactId>type-parser</artifactId>
-  <version>0.6.0</version>
+  <version>0.8.1</version>
 </dependency>
 ```
 
 Gradle
 ```
-compile 'com.github.drapostolos:type-parser:0.6.0'
+compile 'com.github.drapostolos:type-parser:0.8.1'
 ```
 
 # Changes
+**Version v0.8.1** ([release](https://github.com/drapostolos/type-parser/releases/tag/type-parser-0.8.1))
+* New features, enhancements:  
+    * Add support for `java.util.Optional<E>` [#40](https://github.com/drapostolos/type-parser/pull/40).
+
 **Version v0.7.0**  ([release](https://github.com/drapostolos/type-parser/releases/tag/type-parser-0.7.0))
 * New features, enhancements:  
     * Add support for `java.nio.file.Path`.
@@ -120,16 +132,16 @@ compile 'com.github.drapostolos:type-parser:0.6.0'
 
 **Version v0.6.0**  ([release](https://github.com/drapostolos/type-parser/releases/tag/type-parser-0.6.0))
 * New features, enhancements:  
-    * add single argument static factory method support, regardless of method name. #29 
-    * Added optional support for PropertyEditor #30
-    * Internal refactorings/code improvements. #30
+    * add single argument static factory method support, regardless of method name. [#29](https://github.com/drapostolos/type-parser/pull/29) 
+    * Added optional support for PropertyEditor [#30](https://github.com/drapostolos/type-parser/pull/30)
+    * Internal refactorings/code improvements. [#30](https://github.com/drapostolos/type-parser/pull/30)
         * This change contains a potential (minor) breaking change.
           Internally, client registered `DynamicParser`'s are now executed after type lookup for regular `Parser`'s. In other 
           words, if a Parser matching a given type exists it will be used and no `DynamicParser`'s will be called.
 
 **Version v0.5.0** ([release](https://github.com/drapostolos/type-parser/releases/tag/type-parser-0.5.0))
 * New features, enhancements:  
-    * Add support for java.lang.Number type. Issue #24.
+    * Add support for java.lang.Number type. [#24](https://github.com/drapostolos/type-parser/issues/24).
     * internal optimizations/refactorings
 * Bugfixes: 
     * Fixed issue #25 (Not possible to create type with `valueOf(Enum)` factory method)
